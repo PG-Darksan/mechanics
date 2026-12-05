@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>力学アトラス — 高校基礎から大学力学まで見て動かして本質がわかる学習サイト</title>
+  <meta
+    name="description"
+    content="高校物理の基礎から大学理工系の古典力学まで完全網羅。極座標の微分・空気抵抗とロケット方程式・保存力とポテンシャル・2体問題・強制共鳴と連成振動・ケプラー運動と有効ポテンシャル・コリオリ力とフーコー振り子・慣性テンソルとジャニベコフ効果・連続体入門まで9つのRK4物理シミュレーター、演習クイズ24問、用語辞典40語で学べる無料Webサイト。"
+  />
+  <meta property="og:title" content="力学アトラス — 高校基礎から大学力学まで体系的に学べるWeb学習サイト" />
+  <meta
+    property="og:description"
+    content="ニュートンの大砲から3Dオイラー方程式（ジャニベコフ効果）まで。9つのリアルタイム物理シミュレーター・厳密なKaTeX数式導出・演習クイズ24問・用語公式辞典40語を搭載。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pg-darksan.github.io/mechanics/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- KaTeX for publication-grade mathematical typesetting -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body id="top">
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       Sticky Site Header
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="力学アトラス トップへ">
+        <img class="brand-mark" src="./favicon.svg" width="32" height="32" alt="" />
+        <span class="brand-text">
+          <span class="brand-title">力学アトラス</span>
+          <span class="brand-sub">Classical Mechanics</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="メインナビゲーション">
+        <a class="nav-link" href="#kinematics">運動学</a>
+        <a class="nav-link" href="#newton">運動法則</a>
+        <a class="nav-link" href="#energy">エネルギー</a>
+        <a class="nav-link" href="#momentum">質点系</a>
+        <a class="nav-link" href="#oscillation">振動・共鳴</a>
+        <a class="nav-link" href="#central-force">中心力</a>
+        <a class="nav-link" href="#noninertial">非慣性系</a>
+        <a class="nav-link" href="#rigid-body">剛体</a>
+        <a class="nav-link" href="#bridge">連続体</a>
+        <a class="nav-link" href="#quiz">演習・辞典</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-visitor-chip" id="header-visitor-chip" title="サイト累計来客数">
+          <span class="vc-label">来客</span>
+          <span class="vc-value mono" id="header-visitor-count">...</span>
+        </div>
+
+        <button type="button" class="icon-btn" id="open-search-btn" aria-label="サイト内検索を開く">
+          <span aria-hidden="true">⌕</span>
+          <span class="kbd-hint">Ctrl+K</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="カラーテーマを切り替え">
+          <span id="theme-toggle-icon" aria-hidden="true">☾</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="目次メニューを開く"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="モバイル目次">
+    <div class="mobile-drawer-list">
+      <a class="mobile-drawer-link" href="#kinematics">01. 運動学と座標系<span>極座標微分・フレネ公式</span></a>
+      <a class="mobile-drawer-link" href="#newton">02. 運動法則とODE<span>空気抵抗・ロケット方程式</span></a>
+      <a class="mobile-drawer-link" href="#energy">03. 仕事とエネルギー<span>保存力・ポテンシャル井戸</span></a>
+      <a class="mobile-drawer-link" href="#momentum">04. 運動量と質点系<span>重心系・換算質量・衝突</span></a>
+      <a class="mobile-drawer-link" href="#oscillation">05. 振動と共鳴<span>臨界減衰・Q値・基準振動</span></a>
+      <a class="mobile-drawer-link" href="#central-force">06. 中心力とケプラー<span>有効ポテンシャル・散乱</span></a>
+      <a class="mobile-drawer-link" href="#noninertial">07. 非慣性系<span>コリオリ力・フーコー振子</span></a>
+      <a class="mobile-drawer-link" href="#rigid-body">08. 剛体の力学<span>慣性テンソル・ジャニベコフ</span></a>
+      <a class="mobile-drawer-link" href="#bridge">09. 連続体と発展<span>波動・流体・解析力学接続</span></a>
+      <a class="mobile-drawer-link" href="#quiz">10. クイズ＆辞典<span>厳選24問・用語40語</span></a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ====================================================================
+         HERO SECTION: Newton's Cannonball Interactive Monograph
+         ==================================================================== -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="hero-kicker">CLASSICAL MECHANICS ATLAS · HIGH SCHOOL TO UNIVERSITY</p>
+            <h1 class="hero-title">高校物理の直感から、大学力学の厳密な世界へ。</h1>
+            <p class="hero-lead">
+              放物運動も惑星の公転も、バネの振動も宇宙ステーションでのコマの反転も、すべてはたった一つの運動方程式から演繹されます。微分積分・ベクトル解析・剛体テンソルまで、9つのリアルタイム物理実験室と明快な数式導出で体系的に学べる力学の総合ガイドです。
+            </p>
+            <div class="hero-cta-row">
+              <a class="btn btn-primary" href="#kinematics">第1章から学ぶ ↓</a>
+              <a class="btn btn-secondary" href="#rigid-body">大学発展（剛体・3Dオイラー）</a>
+              <a class="btn btn-secondary" href="#quiz">実力チェック24問</a>
+            </div>
+            <div class="hero-metrics">
+              <div class="hero-metric">
+                <span class="hero-metric-num">10章</span>
+                <span class="hero-metric-label">高校基礎〜大学専門</span>
+              </div>
+              <div class="hero-metric">
+                <span class="hero-metric-num">9種</span>
+                <span class="hero-metric-label">RK4物理実験室</span>
+              </div>
+              <div class="hero-metric">
+                <span class="hero-metric-num">24問</span>
+                <span class="hero-metric-label">数式解説付きクイズ</span>
+              </div>
+              <div class="hero-metric">
+                <span class="hero-metric-num">40語</span>
+                <span class="hero-metric-label">検索できる公式辞典</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Hero Lab: Newton's Cannonball -->
+          <div class="hero-lab-card">
+            <div class="hero-lab-head">
+              <div>
+                <h2 class="hero-lab-title">ニュートンの大砲（思考実験シミュレーター）</h2>
+                <p class="hero-lab-sub">初速を変えるだけで、高校の放物落下と大学の宇宙軌道がつながる</p>
+              </div>
+              <span class="hero-status-pill" id="hero-status-pill">第一宇宙速度・円軌道</span>
+            </div>
+
+            <div class="canvas-frame">
+              <canvas id="canvas-hero-cannon" aria-label="ニュートンの大砲シミュレーション"></canvas>
+            </div>
+
+            <div class="hero-controls">
+              <div class="control-group">
+                <label class="control-label" for="hero-v0-slider">
+                  <span>発射初速 $v_0 / v_1$（第一宇宙速度比）</span>
+                  <span class="control-val" id="hero-v0-val">1.00 v₁</span>
+                </label>
+                <input type="range" id="hero-v0-slider" min="0.45" max="1.55" step="0.01" value="1.00" />
+              </div>
+
+              <div class="preset-row">
+                <button type="button" class="preset-btn" data-hero-v="0.65">放物落下 (0.65)</button>
+                <button type="button" class="preset-btn is-active" data-hero-v="1.00">円軌道 (1.00)</button>
+                <button type="button" class="preset-btn" data-hero-v="1.18">楕円軌道 (1.18)</button>
+                <button type="button" class="preset-btn" data-hero-v="1.44">脱出 (1.44)</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="hero-fire-btn">再発射</button>
+              </div>
+
+              <div class="telemetry-grid cols-3">
+                <div class="telemetry-item">
+                  <span class="telemetry-k">比エネルギー $E$</span>
+                  <span class="telemetry-v" id="hero-out-e">-0.431</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">離心率 $e$</span>
+                  <span class="telemetry-v" id="hero-out-ecc">0.00</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">最大距離 $r_{\max}$</span>
+                  <span class="telemetry-v" id="hero-out-alt">1.16 R</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CURRICULUM ROADMAP STRIP
+         ==================================================================== -->
+    <section class="roadmap-band" aria-label="学習ロードマップ">
+      <div class="container">
+        <div class="roadmap-head">
+          <h2>力学の全体マップ（全10章）</h2>
+          <p>クリックで各章へジャンプ — 基礎から大学専門科目まで一気通貫</p>
+        </div>
+        <div class="roadmap-grid">
+          <a class="roadmap-card" href="#kinematics">
+            <span class="roadmap-num"><span>CH 01</span><span class="level-tag level-basic">基礎〜大1</span></span>
+            <strong>運動学と座標系</strong>
+            <small>ベクトル微分・極座標・曲率</small>
+          </a>
+          <a class="roadmap-card" href="#newton">
+            <span class="roadmap-num"><span>CH 02</span><span class="level-tag level-basic">基礎〜大1</span></span>
+            <strong>運動法則とODE</strong>
+            <small>空気抵抗・摩擦・ロケット</small>
+          </a>
+          <a class="roadmap-card" href="#energy">
+            <span class="roadmap-num"><span>CH 03</span><span class="level-tag level-basic">基礎〜大1</span></span>
+            <strong>仕事と保存力</strong>
+            <small>線積分・回転ゼロ・井戸</small>
+          </a>
+          <a class="roadmap-card" href="#momentum">
+            <span class="roadmap-num"><span>CH 04</span><span class="level-tag level-univ">大学標準</span></span>
+            <strong>運動量と質点系</strong>
+            <small>重心分離・換算質量・衝突</small>
+          </a>
+          <a class="roadmap-card" href="#oscillation">
+            <span class="roadmap-num"><span>CH 05</span><span class="level-tag level-univ">大学標準</span></span>
+            <strong>振動と強制共鳴</strong>
+            <small>臨界減衰・Q値・基準振動</small>
+          </a>
+          <a class="roadmap-card" href="#central-force">
+            <span class="roadmap-num"><span>CH 06</span><span class="level-tag level-univ">大学標準</span></span>
+            <strong>中心力とケプラー</strong>
+            <small>有効ポテンシャル・散乱</small>
+          </a>
+          <a class="roadmap-card" href="#noninertial">
+            <span class="roadmap-num"><span>CH 07</span><span class="level-tag level-univ">大学標準</span></span>
+            <strong>非慣性系と回転</strong>
+            <small>コリオリ力・フーコー振子</small>
+          </a>
+          <a class="roadmap-card" href="#rigid-body">
+            <span class="roadmap-num"><span>CH 08</span><span class="level-tag level-adv">大学発展</span></span>
+            <strong>剛体力学とテンソル</strong>
+            <small>慣性テンソル・オイラー式</small>
+          </a>
+          <a class="roadmap-card" href="#bridge">
+            <span class="roadmap-num"><span>CH 09</span><span class="level-tag level-adv">大学発展</span></span>
+            <strong>連続体・解析力学へ</strong>
+            <small>波動・ベルヌーイ・現代物理</small>
+          </a>
+          <a class="roadmap-card" href="#quiz">
+            <span class="roadmap-num"><span>CH 10</span><span class="level-tag level-univ">総仕上げ</span></span>
+            <strong>演習24問＆辞典</strong>
+            <small>実力チェック・40語検索</small>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 1: Kinematics & Coordinate Systems
+         ==================================================================== -->
+    <section class="chapter" id="kinematics">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-eyebrow-row">
+            <p class="chapter-eyebrow">CHAPTER 01 · KINEMATICS &amp; COORDINATE SYSTEMS</p>
+            <span class="level-tag level-basic">高校基礎〜大学1年</span>
+          </div>
+          <h2 class="chapter-title">運動学と座標系 — ベクトル微積分と極座標の加速度</h2>
+          <p class="chapter-intro">
+            大学力学の第一歩は、高校で暗記した等加速度公式を「時間による微分と積分」として統一し、さらに円の回転や惑星運動を扱うための<strong>平面極座標 $(r, \theta)$</strong>と<strong>接線・法線座標（フレネ＝セレ枠）</strong>を自在に使いこなすことです。
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>1.1 位置・速度・加速度の厳密定義</h3>
+            <p>
+              3次元空間での質点の位置を時刻 $t$ のベクトル関数 $\vec{r}(t) = (x(t), y(t), z(t))$ で表すと、速度と加速度はそれぞれ1階・2階の時間微分として定義されます（物理学では時間微分をドット $\dot{\vec{r}}, \ddot{\vec{r}}$ で略記します）。
+            </p>
+            <div class="formula-box">
+              <span class="formula-label">微分定義と積分の逆関係</span>
+              $$\vec{v}(t) = \frac{d\vec{r}}{dt} = \dot{\vec{r}}, \qquad \vec{a}(t) = \frac{d\vec{v}}{dt} = \frac{d^2\vec{r}}{dt^2} = \ddot{\vec{r}}$$
+              $$\vec{r}(t) = \vec{r}_0 + \int_0^t \vec{v}(t')\,dt'$$
+            </div>
+            <p>
+              高校の公式 $x = x_0 + v_0 t + \frac{1}{2}at^2$ は、加速度 $\vec{a}$ が定数のときに上式を2回積分した特殊ケースにすぎません。
+            </p>
+            <h4>曲率とフレネ＝セレの分解（自然座標）</h4>
+            <p>
+              軌道に沿った接線単位ベクトル $\hat{t} = \vec{v}/v$ と曲率中心向きの主法線単位ベクトル $\hat{n}$ を用いると、加速度は「速さの変化」と「進路の曲がり」に綺麗に直交分解されます。
+            </p>
+            <div class="formula-box is-teal">
+              <span class="formula-label">接線加速度と法線（向心）加速度</span>
+              $$\vec{a} = \dot{v}\,\hat{t} + \frac{v^2}{\rho}\,\hat{n} \qquad (\rho: \text{局所曲率半径})$$
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>1.2 平面極座標 $(r, \theta)$ の速度・加速度</h3>
+            <p>
+              大学1年生が最初につまずく最大の関門が極座標の微分です。直交基底 $(\hat{e}_x, \hat{e}_y)$ は空間に固定されていますが、極座標の単位ベクトル $\hat{e}_r(\theta) = (\cos\theta, \sin\theta)$ と $\hat{e}_\theta(\theta) = (-\sin\theta, \cos\theta)$ は<strong>質点の移動とともに回転する</strong>ため、時間微分がゼロになりません。
+            </p>
+            <div class="formula-box is-warm">
+              <span class="formula-label">極座標の基底微分・速度・加速度</span>
+              $$\dot{\hat{e}}_r = \dot{\theta}\,\hat{e}_\theta, \qquad \dot{\hat{e}}_\theta = -\dot{\theta}\,\hat{e}_r$$
+              $$\vec{v} = \dot{r}\,\hat{e}_r + r\dot{\theta}\,\hat{e}_\theta$$
+              $$\vec{a} = \underbrace{\left(\ddot{r} - r\dot{\theta}^2\right)}_{a_r:\,\text{向心項を含む}}\hat{e}_r + \underbrace{\left(r\ddot{\theta} + 2\dot{r}\dot{\theta}\right)}_{a_\theta:\,\text{コリオリ項を含む}}\hat{e}_\theta$$
+            </div>
+
+            <details class="derivation">
+              <summary>厳密導出を見る（積の微分法 3ステップ）</summary>
+              <div class="derivation-body">
+                <p>① 位置ベクトルは $\vec{r} = r\hat{e}_r$。積の微分法より：</p>
+                $$\vec{v} = \frac{d}{dt}(r\hat{e}_r) = \dot{r}\hat{e}_r + r\dot{\hat{e}}_r = \dot{r}\hat{e}_r + r\dot{\theta}\hat{e}_\theta$$
+                <p>② さらに時間微分し、$\dot{\hat{e}}_r = \dot{\theta}\hat{e}_\theta$、$\dot{\hat{e}}_\theta = -\dot{\theta}\hat{e}_r$ を代入：</p>
+                $$\vec{a} = \ddot{r}\hat{e}_r + \dot{r}\dot{\theta}\hat{e}_\theta + \dot{r}\dot{\theta}\hat{e}_\theta + r\ddot{\theta}\hat{e}_\theta + r\dot{\theta}(-\dot{\theta}\hat{e}_r)$$
+                <p>③ $\hat{e}_r, \hat{e}_\theta$ でまとめると、向心加速度 $-r\dot{\theta}^2$ と係数2のコリオリ項 $2\dot{r}\dot{\theta}$ が自然に現れます。なお方位角成分は $a_\theta = \frac{1}{r}\frac{d}{dt}(r^2\dot{\theta})$ とも書け、中心力場（$a_\theta = 0$）での面積速度一定に直結します！</p>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <!-- Lab 1: Coordinate Explorer -->
+        <div class="lab-panel" id="sim-coords">
+          <div class="lab-header">
+            <div>
+              <span class="lab-badge">INTERACTIVE LAB 01 · KINEMATICS</span>
+              <h3 class="lab-title">座標系ベクトル分解ラボ（直交 vs 極座標 vs 接線・法線）</h3>
+              <p class="lab-desc">同じ物理運動（緑：速度 $\vec{v}$、橙：加速度 $\vec{a}$）を、3種類の基底ベクトルでリアルタイムに分解して比較できます。</p>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="preset-btn is-active" data-coord-basis="polar">極座標 $(\hat{e}_r, \hat{e}_\theta)$</button>
+              <button type="button" class="preset-btn" data-coord-basis="frenet">接線・法線 $(\hat{t}, \hat{n})$</button>
+              <button type="button" class="preset-btn" data-coord-basis="cartesian">直交座標 $(\hat{e}_x, \hat{e}_y)$</button>
+            </div>
+          </div>
+
+          <div class="lab-layout">
+            <div>
+              <div class="canvas-frame">
+                <canvas id="canvas-coords" aria-label="座標系ベクトル分解シミュレーション"></canvas>
+              </div>
+              <div class="legend-strip">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--teal);"></span>速度 $\vec{v}$</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--warm);"></span>加速度 $\vec{a}$</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--primary);"></span>第1基底成分 $a_1$</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--crimson);"></span>第2基底成分 $a_2$</span>
+              </div>
+            </div>
+
+            <div class="lab-controls">
+              <div class="control-group">
+                <span class="control-label">軌道モデルを選択</span>
+                <div class="preset-row">
+                  <button type="button" class="preset-btn is-active" data-coord-traj="ellipse">楕円軌道</button>
+                  <button type="button" class="preset-btn" data-coord-traj="circle">等速円運動</button>
+                  <button type="button" class="preset-btn" data-coord-traj="spiral">動径振動螺旋</button>
+                  <button type="button" class="preset-btn" data-coord-traj="lissajous">リサージュ</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="coord-speed">
+                  <span>再生スピード</span>
+                  <span class="control-val" id="coord-speed-val">1.0×</span>
+                </label>
+                <input type="range" id="coord-speed" min="0.2" max="2.5" step="0.1" value="1.0" />
+              </div>
+
+              <div class="lab-btn-row">
+                <button type="button" class="btn btn-secondary btn-sm" id="coord-toggle">一時停止 ⏸</button>
+              </div>
+
+              <div class="telemetry-grid">
+                <div class="telemetry-item">
+                  <span class="telemetry-k">極座標 $(r, \theta)$</span>
+                  <span class="telemetry-v" id="coord-t1">---</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">速度成分 $(v_1 / v_2)$</span>
+                  <span class="telemetry-v" id="coord-t2">---</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">加速度 第1成分 $a_1$</span>
+                  <span class="telemetry-v" id="coord-t3">---</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">加速度 第2成分 $a_2$</span>
+                  <span class="telemetry-v" id="coord-t4">---</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 2: Newton's Laws & Differential Equations
+         ==================================================================== -->
+    <section class="chapter alt-band" id="newton">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-eyebrow-row">
+            <p class="chapter-eyebrow">CHAPTER 02 · NEWTON'S LAWS &amp; DIFFERENTIAL EQUATIONS</p>
+            <span class="level-tag level-basic">高校基礎〜大学1年</span>
+          </div>
+          <h2 class="chapter-title">ニュートンの運動三法則と微分方程式としての力学</h2>
+          <p class="chapter-intro">
+            ニュートンの運動方程式 $\vec{F} = \frac{d\vec{p}}{dt}$ は単なる掛け算の公式ではなく、<strong>「力から未来の軌道すべてを決定する2階常微分方程式」</strong>です。空気抵抗・摩擦・ロケットなど、大学力学の代表的な運動方程式を解き明かします。
+          </p>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:24px;">
+          <article class="card">
+            <h3>第1法則：慣性の法則</h3>
+            <p>
+              「合力がゼロの質点は等速直線運動（静止を含む）を続ける」——これは第2法則の単なる特殊例ではなく、<strong>運動方程式が成立する特別な基準枠（慣性系）の存在宣言</strong>です。
+            </p>
+            <div class="formula-box">
+              $$\vec{F} = \vec{0} \;\Longrightarrow\; \vec{v} = \text{const.}$$
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>第2法則：運動の法則</h3>
+            <p>
+              運動量 $\vec{p} = m\vec{v}$ の時間変化率は合力 $\vec{F}$ に等しい。質量一定なら $m\vec{a} = \vec{F}$ ですが、ロケットや相対論まで見据えると運動量形式がより根源的です。
+            </p>
+            <div class="formula-box is-warm">
+              $$\frac{d\vec{p}}{dt} = \vec{F}$$
+              $$m\frac{d^2\vec{r}}{dt^2} = \vec{F}(\vec{r}, \vec{v}, t)$$
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>第3法則：作用・反作用</h3>
+            <p>
+              2物体が互いに及ぼし合う力は大きさが等しく向きが逆（$\vec{F}_{12} = -\vec{F}_{21}$）。この対称性が、第4章で学ぶ<strong>孤立系の全運動量保存則</strong>を保証します。
+            </p>
+            <div class="formula-box is-teal">
+              $$\vec{F}_{12} = -\vec{F}_{21}$$
+              $$(\vec{r}_1-\vec{r}_2)\times\vec{F}_{12}=\vec{0}$$
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Newton ODE Model Explorer -->
+        <div class="card">
+          <div class="tab-bar" id="newton-model-tabs" role="tablist" aria-label="代表的な運動方程式モデル"></div>
+          <div id="newton-model-panel"></div>
+        </div>
+
+        <!-- Lab 2: Air-Resistance Projectile -->
+        <div class="lab-panel" id="sim-projectile">
+          <div class="lab-header">
+            <div>
+              <span class="lab-badge">INTERACTIVE LAB 02 · ORDINARY DIFFERENTIAL EQUATIONS</span>
+              <h3 class="lab-title">空気抵抗つき斜方投射ラボ（真空放物線 vs 線形・二次抵抗）</h3>
+              <p class="lab-desc">方程式 $\ddot{\vec{r}} = \vec{g} - k_1\vec{v} - k_2|\vec{v}|\vec{v}$ をRK4で数値積分。空気抵抗があると最適発射角が $45^\circ$ より低くなることも確認できます。</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="proj-fire">再発射 ▶</button>
+          </div>
+
+          <div class="lab-layout">
+            <div>
+              <div class="canvas-frame">
+                <canvas id="canvas-projectile" aria-label="空気抵抗つき斜方投射シミュレーション"></canvas>
+              </div>
+              <div class="legend-strip">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--text-muted);"></span>破線：真空（高校物理の放物線）</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--warm);"></span>実線：空気抵抗あり軌道</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--crimson);"></span>抗力ベクトル $\vec{F}_{\text{drag}}$</span>
+              </div>
+            </div>
+
+            <div class="lab-controls">
+              <div class="control-group">
+                <label class="control-label" for="proj-v0"><span>初速 $v_0$</span><span class="control-val" id="proj-v0-val">36 m/s</span></label>
+                <input type="range" id="proj-v0" min="15" max="60" step="1" value="36" />
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="proj-angle"><span>発射角 $\theta$</span><span class="control-val" id="proj-angle-val">42°</span></label>
+                <input type="range" id="proj-angle" min="10" max="80" step="1" value="42" />
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="proj-k1"><span>線形抵抗係数 $k_1 = b/m$</span><span class="control-val" id="proj-k1-val">0.12 s⁻¹</span></label>
+                <input type="range" id="proj-k1" min="0" max="0.6" step="0.02" value="0.12" />
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="proj-k2"><span>二次抵抗係数 $k_2 = c/m$</span><span class="control-val" id="proj-k2-val">0.014 m⁻¹</span></label>
+                <input type="range" id="proj-k2" min="0" max="0.06" step="0.002" value="0.014" />
+              </div>
+
+              <div class="telemetry-grid">
+                <div class="telemetry-item">
+                  <span class="telemetry-k">真空到達距離</span>
+                  <span class="telemetry-v" id="proj-out-vac">---</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">抵抗あり距離</span>
+                  <span class="telemetry-v" id="proj-out-drag">---</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">最高到達高度</span>
+                  <span class="telemetry-v" id="proj-out-peak">---</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">滞空時間</span>
+                  <span class="telemetry-v" id="proj-out-time">---</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 3: Work, Energy & Conservative Forces
+         ==================================================================== -->
+    <section class="chapter" id="energy">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-eyebrow-row">
+            <p class="chapter-eyebrow">CHAPTER 03 · WORK, ENERGY &amp; POTENTIAL FIELDS</p>
+            <span class="level-tag level-basic">高校基礎〜大学1年</span>
+          </div>
+          <h2 class="chapter-title">仕事・エネルギー・保存力とポテンシャル曲線</h2>
+          <p class="chapter-intro">
+            運動方程式の両辺に速度 $\vec{v}$ の内積をとって時間積分すると、ベクトル方程式がたった1本のスカラー方程式（エネルギーの法則）に圧縮されます。保存力のベクトル解析的条件と、ポテンシャル曲線だけで運動の定性的性質を読み解く技術を身につけましょう。
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>3.1 仕事・エネルギー定理と保存力の4条件</h3>
+            <p>
+              経路 $C$ に沿って力 $\vec{F}$ が質点にする仕事は線積分で定義され、力の性質に関わらず常に運動エネルギー $K = \frac{1}{2}mv^2$ の増分に等しくなります。
+            </p>
+            <div class="formula-box">
+              <span class="formula-label">仕事・エネルギー定理（一般）</span>
+              $$W_{A\to B} = \int_A^B \vec{F}\cdot d\vec{r} = \frac{1}{2}m v_B^2 - \frac{1}{2}m v_A^2 = \Delta K$$
+            </div>
+            <h4>保存力（Conservative Force）の同値な4条件</h4>
+            <p>単連結領域において、位置のみに依存する力場 $\vec{F}(\vec{r})$ に対する次の4条件は完全に同値です：</p>
+            <ol>
+              <li>仕事 $\int_A^B \vec{F}\cdot d\vec{r}$ が途中経路によらず始点と終点のみで決まる。</li>
+              <li>任意の閉曲線に沿う周回積分がゼロ：$\displaystyle\oint_C \vec{F}\cdot d\vec{r} = 0$。</li>
+              <li>スカラーポテンシャル $U(\vec{r})$ が存在し、勾配で書ける：$\vec{F} = -\nabla U$。</li>
+              <li>力の回転（ローテーション）が恒等的にゼロ：$\nabla \times \vec{F} = \vec{0}$。</li>
+            </ol>
+            <p>保存力のみが仕事をするとき、力学的エネルギー $E = K + U(\vec{r})$ が厳密に保存します。</p>
+          </article>
+
+          <article class="card">
+            <h3>3.2 ポテンシャル曲線 $U(x)$ と1次元求積法</h3>
+            <p>
+              1次元保存系では $E = \frac{1}{2}m\dot{x}^2 + U(x)$ を解くことで、運動方程式を直接解かずに軌道と周期を求められます（求積法）。
+            </p>
+            <div class="formula-box is-warm">
+              <span class="formula-label">1次元求積法と微小振動の固有角振動数</span>
+              $$t - t_0 = \pm \int_{x_0}^{x} \frac{dx'}{\sqrt{\frac{2}{m}\bigl(E - U(x')\bigr)}}$$
+              $$U(x) \approx U(x_0) + \frac{1}{2}U''(x_0)(x-x_0)^2 \;\Longrightarrow\; \omega = \sqrt{\frac{U''(x_0)}{m}}$$
+            </div>
+            <ul>
+              <li><strong>運動可能領域</strong>：$K = E - U(x) \ge 0$ すなわち $U(x) \le E$ の領域に制限される。</li>
+              <li><strong>転回点（Turning Points）</strong>：$E = U(x)$ となる点で速度が 0 になり折り返す。</li>
+              <li><strong>平衡点の安定性</strong>：力 $F = -U'(x_0) = 0$ のうち、$U''(x_0) > 0$（谷底）は安定平衡、$U''(x_0) < 0$（山頂）は不安定平衡。</li>
+            </ul>
+            <div class="insight-box">
+              <strong>なぜ物理で単振動が至る所に現れるのか？</strong> どんな複雑な分子間力や星間ポテンシャルでも、安定平衡点の極小付近をテイラー展開すれば2次関数（フックの法則）で近似できるからです。
+            </div>
+          </article>
+        </div>
+
+        <!-- Lab 3: Potential Well & Phase Space -->
+        <div class="lab-panel" id="sim-potential">
+          <div class="lab-header">
+            <div>
+              <span class="lab-badge">INTERACTIVE LAB 03 · POTENTIAL &amp; PHASE SPACE</span>
+              <h3 class="lab-title">ポテンシャル井戸 ＆ 位相空間 $(x, p)$ ビジュアライザー</h3>
+              <p class="lab-desc">全エネルギー $E$ を上下に動かすと、運動可能領域・転回点・位相空間軌道のトポロジー（局在振動 vs 障壁越え／振り子の往復 vs 回転）が劇的に変化します。</p>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="preset-btn is-active" data-pot-type="doublewell">二重井戸 $x^4-2x^2$</button>
+              <button type="button" class="preset-btn" data-pot-type="lj">レナード＝ジョーンズ</button>
+              <button type="button" class="preset-btn" data-pot-type="pendulum">大振幅振り子</button>
+              <button type="button" class="preset-btn" data-pot-type="morse">モース分子振動</button>
+            </div>
+          </div>
+
+          <div class="lab-layout">
+            <div>
+              <div class="canvas-frame">
+                <canvas id="canvas-potential" aria-label="ポテンシャル井戸と位相空間シミュレーション"></canvas>
+              </div>
+              <div class="legend-strip">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--primary);"></span>ポテンシャル $U(x)$</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--warm);"></span>全エネルギー $E$ ＆ 質点軌道</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--emerald);"></span>運動エネルギー $K = E - U(x)$</span>
+              </div>
+            </div>
+
+            <div class="lab-controls">
+              <div class="control-group">
+                <label class="control-label" for="pot-energy">
+                  <span>全エネルギー $E$</span>
+                  <span class="control-val" id="pot-energy-val">-0.35</span>
+                </label>
+                <input type="range" id="pot-energy" min="-0.95" max="1.5" step="0.02" value="-0.35" />
+              </div>
+
+              <div class="lab-btn-row">
+                <button type="button" class="btn btn-secondary btn-sm" id="pot-reset">軌道リセット</button>
+              </div>
+
+              <div class="telemetry-grid">
+                <div class="telemetry-item">
+                  <span class="telemetry-k">位置 $x$</span>
+                  <span class="telemetry-v" id="pot-out-x">---</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">運動量 $p$</span>
+                  <span class="telemetry-v" id="pot-out-p">---</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">運動エネルギー $K$</span>
+                  <span class="telemetry-v" id="pot-out-k">---</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">運動状態</span>
+                  <span class="telemetry-v" id="pot-out-regime">---</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 4: Momentum, Collisions & Systems of Particles
+         ==================================================================== -->
+    <section class="chapter alt-band" id="momentum">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-eyebrow-row">
+            <p class="chapter-eyebrow">CHAPTER 04 · MOMENTUM, COLLISIONS &amp; MANY-BODY SYSTEMS</p>
+            <span class="level-tag level-univ">高校〜大学2年</span>
+          </div>
+          <h2 class="chapter-title">運動量保存・衝突・質点系と2体問題の還元</h2>
+          <p class="chapter-intro">
+            複数の質点が複雑に相互作用し合う系でも、運動を「重心（質量中心）の並進運動」と「重心から見た相対運動」の2つに厳密分離することで見通しが劇的に良くなります。
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>4.1 重心の運動方程式とケーニッヒの定理</h3>
+            <p>
+              $N$ 個の質点（質量 $m_i$、位置 $\vec{r}_i$）からなる系で全質量 $M = \sum m_i$、重心位置 $\vec{R} = \frac{1}{M}\sum m_i\vec{r}_i$ と定義します。内力は作用・反作用の法則によりすべて打ち消し合うため、重心は<strong>全外力の合力を受ける単一の質点</strong>とまったく同じ運動をします。
+            </p>
+            <div class="formula-box">
+              <span class="formula-label">重心の運動方程式と全運動量保存</span>
+              $$M\ddot{\vec{R}} = \frac{d\vec{P}}{dt} = \vec{F}_{\text{ext}} \qquad \bigl(\vec{F}_{\text{ext}} = \vec{0} \Rightarrow \vec{P} = \text{const.}\bigr)$$
+            </div>
+            <p>
+              重心からの相対位置・相対速度を $\vec{r}_i' = \vec{r}_i - \vec{R}$、$\vec{v}_i' = \vec{v}_i - \vec{V}_G$ とおくと、運動エネルギーと角運動量は交差項が完全に消えて分離されます（<strong>ケーニッヒの定理</strong>）。
+            </p>
+            <div class="formula-box is-teal">
+              <span class="formula-label">ケーニッヒの定理（エネルギー・角運動量の分離）</span>
+              $$K = \frac{1}{2}M V_G^2 + \sum_{i=1}^N \frac{1}{2}m_i v_i'^2$$
+              $$\vec{L} = \vec{R}\times\vec{P} + \sum_{i=1}^N \vec{r}_i'\times m_i\vec{v}_i'$$
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>4.2 2体問題と換算質量・2次元衝突の幾何学</h3>
+            <p>
+              互いに力 $\vec{F}_{12} = -\vec{F}_{21}$ を及ぼし合う2質点（地球と月、陽子と電子、衝突する2球）は、相対座標 $\vec{r} = \vec{r}_1 - \vec{r}_2$ を使うと等価な1体問題に還元できます。
+            </p>
+            <div class="formula-box is-warm">
+              <span class="formula-label">換算質量（Reduced Mass）による1体化</span>
+              $$\mu\,\ddot{\vec{r}} = \vec{F}_{12}(\vec{r}), \qquad \mu = \frac{m_1 m_2}{m_1 + m_2} = \left(\frac{1}{m_1} + \frac{1}{m_2}\right)^{-1}$$
+            </div>
+            <h4>重心系（CM Frame）で見る衝突の美しさ</h4>
+            <p>
+              実験室系では複雑に見える斜め衝突も、重心系に移れば全運動量が常に $\vec{P}' = \vec{0}$ です。2球は必ず<strong>正反対の方向から接近し、正反対の方向へ跳ね返る</strong>だけで、完全弾性衝突（$e=1$）では速さすら変わりません。
+            </p>
+            <div class="insight-box is-warm">
+              <strong>ビリヤードの $90^\circ$ 定理</strong>：静止球と同じ質量の球が非正面の完全弾性衝突（$e=1, m_1=m_2$）をすると、$\vec{v}_0 = \vec{v}_1 + \vec{v}_2$ かつ $v_0^2 = v_1^2 + v_2^2$ より $\vec{v}_1\cdot\vec{v}_2 = 0$、必ずちょうど $90^\circ$ に分かれます。下の実験室で検証してみましょう！
+            </div>
+          </article>
+        </div>
+
+        <!-- Lab 4: 2D Collision Lab -->
+        <div class="lab-panel" id="sim-collision">
+          <div class="lab-header">
+            <div>
+              <span class="lab-badge">INTERACTIVE LAB 04 · 2D COLLISIONS &amp; FRAMES</span>
+              <h3 class="lab-title">2次元衝突ラボ（実験室系 vs 重心系 リアルタイム切替）</h3>
+              <p class="lab-desc">質量比・衝突係数・反発係数 $e$ を調整し、同じ衝突現象を「実験室系」と「重心系」の2つの視点で観察できます。</p>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="preset-btn is-active" data-coll-frame="lab">実験室系 (Lab)</button>
+              <button type="button" class="preset-btn" data-coll-frame="cm">重心系 (CM Frame)</button>
+              <button type="button" class="btn btn-primary btn-sm" id="coll-fire">衝突を実行 ▶</button>
+            </div>
+          </div>
+
+          <div class="lab-layout">
+            <div>
+              <div class="canvas-frame">
+                <canvas id="canvas-collision" aria-label="2次元衝突シミュレーション"></canvas>
+              </div>
+              <div class="preset-row" style="margin-top:10px;">
+                <button type="button" class="preset-btn" data-coll-preset="ortho">等質量・90°直交散乱</button>
+                <button type="button" class="preset-btn" data-coll-preset="headon">正面完全弾性</button>
+                <button type="button" class="preset-btn" data-coll-preset="inelastic">完全非弾性合体 (e=0)</button>
+                <button type="button" class="preset-btn" data-coll-preset="heavy">軽球 → 重球跳ね返り</button>
+              </div>
+            </div>
+
+            <div class="lab-controls">
+              <div class="control-group">
+                <label class="control-label" for="coll-m1"><span>入射球の質量 $m_1$</span><span class="control-val" id="coll-m1-val">1.0 kg</span></label>
+                <input type="range" id="coll-m1" min="0.4" max="4.0" step="0.2" value="1.0" />
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="coll-m2"><span>標的球の質量 $m_2$</span><span class="control-val" id="coll-m2-val">1.0 kg</span></label>
+                <input type="range" id="coll-m2" min="0.4" max="4.0" step="0.2" value="1.0" />
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="coll-b"><span>衝突係数（ずれ $b$）</span><span class="control-val" id="coll-b-val">0.55</span></label>
+                <input type="range" id="coll-b" min="0" max="0.92" step="0.05" value="0.55" />
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="coll-e"><span>反発係数 $e$</span><span class="control-val" id="coll-e-val">1.00</span></label>
+                <input type="range" id="coll-e" min="0" max="1" step="0.05" value="1.00" />
+              </div>
+
+              <div class="telemetry-grid">
+                <div class="telemetry-item">
+                  <span class="telemetry-k">衝突後の角度 $\theta_1+\theta_2$</span>
+                  <span class="telemetry-v" id="coll-out-ang">---</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">運動エネルギー保持率</span>
+                  <span class="telemetry-v" id="coll-out-k">100.0%</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">重心速度 $V_G$</span>
+                  <span class="telemetry-v" id="coll-out-vcm">---</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">全運動量 $P_x$</span>
+                  <span class="telemetry-v" id="coll-out-p">---</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 1: HisatorNotebook (Mid-page Native PR Card)
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-card">
+          <div>
+            <div class="sponsor-head">
+              <img
+                class="sponsor-logo"
+                src="./assets/hisator-logo.png"
+                width="52"
+                height="52"
+                alt="HisatorNotebook アプリアイコン"
+                decoding="async"
+              />
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;">
+                  <span class="sponsor-pr-badge">PR · 広告</span>
+                  <span class="sponsor-meta-text">Windows 10/11 ・ Android 対応 ・ 30言語</span>
+                </div>
+                <strong style="font-size:0.96rem;">HisatorNotebook — マップもノートも動画も 1 つに</strong>
+              </div>
+            </div>
+            <h3>力学の公式ノートも、PDF教科書も、講義動画も 1 つのワークスペースで。</h3>
+            <p>
+              マインドマップで力学の全体像（運動学 → 保存則 → 振動 → 中心力 → 剛体力学）を階層整理しながら、2×2の4画面分割でPDF直接ペン書き込み・Markdownノート・広告なしの動画学習・3大AI（ChatGPT / Gemini / Claude）を同時活用できるオールインワン・ノートアプリです。
+            </p>
+            <ul class="sponsor-features">
+              <li>階層マインドマップ＆全体ミニマップ</li>
+              <li>PDF直接ペン書き込み＆Office編集</li>
+              <li>2分割・4画面分割ワークスペース</li>
+              <li>広告なしの集中動画プレイヤー</li>
+              <li>3大AI＆317資格・試験対策パネル</li>
+            </ul>
+          </div>
+          <div class="sponsor-cta-col">
+            <a
+              class="btn btn-warm"
+              id="ad-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトを見る ↗
+            </a>
+            <span class="sponsor-domain-note">hisator-notebook.com（無料版あり）</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         CHAPTER 5: Oscillations, Damping, Resonance & Coupled Modes
+         ==================================================================== -->
+    <section class="chapter" id="oscillation">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-eyebrow-row">
+            <p class="chapter-eyebrow">CHAPTER 05 · OSCILLATIONS, RESONANCE &amp; NORMAL MODES</p>
+            <span class="level-tag level-univ">大学1〜2年</span>
+          </div>
+          <h2 class="chapter-title">振動・減衰・強制共鳴・連成振動子</h2>
+          <p class="chapter-intro">
+            高校の単振動に「抵抗による減衰」と「周期的外力」を加えると、建築の耐震設計・電気回路のLC共振・原子の吸収スペクトルまで共通して現れる<strong>共鳴とQ値</strong>の理論が立ち上がります。さらに多自由度へ進むと、行列の固有値問題としての<strong>基準振動（ノーマルモード）</strong>が現れます。
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>5.1 減衰振動の3レジームと強制共鳴</h3>
+            <p>
+              固有角振動数 $\omega_0 = \sqrt{k/m}$、減衰係数 $\gamma = b/(2m)$ の減衰振動子に周期外力 $F_0\cos(\omega t)$ が働く方程式は：
+            </p>
+            <div class="formula-box">
+              <span class="formula-label">減衰強制振動の基本方程式</span>
+              $$\ddot{x} + 2\gamma\dot{x} + \omega_0^2 x = \frac{F_0}{m}\cos(\omega t)$$
+            </div>
+            <ul>
+              <li><strong>自由減衰（$F_0 = 0$）</strong>：$\gamma < \omega_0$（減衰振動）、$\gamma = \omega_0$（<strong>臨界減衰</strong>：振動せず最速収束）、$\gamma > \omega_0$（過減衰）。</li>
+              <li><strong>定常強制解</strong>：複素数 $z(t) = \tilde{A} e^{i\omega t}$ を代入すると、振幅と位相遅れが代数計算だけで一発で求まります。</li>
+            </ul>
+            <div class="formula-box is-warm">
+              <span class="formula-label">共鳴振幅 $A(\omega)$・位相遅れ $\delta(\omega)$・Q値</span>
+              $$A(\omega) = \frac{F_0 / m}{\sqrt{(\omega_0^2 - \omega^2)^2 + (2\gamma\omega)^2}}, \qquad \tan\delta = \frac{2\gamma\omega}{\omega_0^2 - \omega^2}$$
+              $$Q = \frac{\omega_0}{2\gamma} \quad (\text{弱減衰では半値幅 } \Delta\omega \approx \omega_0 / Q)$$
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>5.2 連成振動子と基準振動（Normal Modes）</h3>
+            <p>
+              2つの同じ質量 $m$ をばね $k$ で壁につなぎ、さらに2つの間を結合ばね $k_c$ で結ぶと、運動方程式は連立微分方程式になります。
+            </p>
+            <div class="formula-box is-teal">
+              <span class="formula-label">行列形式と固有値問題</span>
+              $$m\begin{pmatrix}\ddot{x}_1 \\ \ddot{x}_2\end{pmatrix} = -\begin{pmatrix}k+k_c & -k_c \\ -k_c & k+k_c\end{pmatrix}\begin{pmatrix}x_1 \\ x_2\end{pmatrix}$$
+              $$\omega_1 = \sqrt{\frac{k}{m}} \;\;(\text{同相: } x_1=x_2), \qquad \omega_2 = \sqrt{\frac{k + 2k_c}{m}} \;\;(\text{逆相: } x_1=-x_2)$$
+            </div>
+            <p>
+              基準座標 $q_+ = (x_1+x_2)/2$、$q_- = (x_1-x_2)/2$ を導入すると連立方程式は2つの独立した単振動に分離されます。片方の質点だけを弾くと2つのモードが重ね合わさり、振動エネルギーが $m_1$ と $m_2$ の間を行き来する<strong>うなり（Beat）</strong>が観測されます。
+            </p>
+            <div class="insight-box">
+              <strong>共鳴の物理的本質</strong>：$\omega = \omega_0$ のとき位相遅れはちょうど $\delta = \pi/2$。この瞬間、速度 $\dot{x}$ と外力 $F(t)$ の位相が完全に一致するため、外力が1周期あたりに系へ注ぎ込む仕事が最大になります。
+            </div>
+          </article>
+        </div>
+
+        <!-- Lab 5: Forced Resonance & Coupled Oscillator -->
+        <div class="lab-panel" id="sim-oscillator">
+          <div class="lab-header">
+            <div>
+              <span class="lab-badge">INTERACTIVE LAB 05 · RESONANCE &amp; NORMAL MODES</span>
+              <h3 class="lab-title">強制共鳴スペクトル ＆ 2連成振動子ラボ</h3>
+              <p class="lab-desc">外力振動数 $\omega$ を $\omega_0$ に一致させると振幅が急増し位相遅れが $90^\circ$ を横切る瞬間を、曲線上の動作点と実機アニメーションで同時に観察できます。</p>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="preset-btn is-active" data-osc-mode="forced">強制振動・共鳴曲線</button>
+              <button type="button" class="preset-btn" data-osc-mode="coupled">2連成振動子（基準振動）</button>
+            </div>
+          </div>
+
+          <div class="lab-layout">
+            <div>
+              <div class="canvas-frame">
+                <canvas id="canvas-oscillator" aria-label="強制共鳴および連成振動シミュレーション"></canvas>
+              </div>
+              <div class="preset-row" id="osc-coupled-presets" style="margin-top:10px;" hidden>
+                <button type="button" class="preset-btn is-active" data-osc-cpreset="beat">片側励起（うなり・エネルギー交換）</button>
+                <button type="button" class="preset-btn" data-osc-cpreset="inphase">同相モード ($\omega_1$)</button>
+                <button type="button" class="preset-btn" data-osc-cpreset="antiphase">逆相モード ($\omega_2$)</button>
+              </div>
+            </div>
+
+            <div class="lab-controls">
+              <div class="control-group">
+                <label class="control-label" for="osc-w0"><span>固有角振動数 $\omega_0$</span><span class="control-val" id="osc-w0-val">2.40 rad/s</span></label>
+                <input type="range" id="osc-w0" min="1.0" max="4.0" step="0.1" value="2.4" />
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="osc-gamma"><span>減衰係数 $\gamma$</span><span class="control-val" id="osc-gamma-val">0.25 s⁻¹</span></label>
+                <input type="range" id="osc-gamma" min="0.06" max="3.2" step="0.02" value="0.25" />
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="osc-w"><span id="osc-w-label">外力角振動数 $\omega$</span><span class="control-val" id="osc-w-val">2.40 rad/s</span></label>
+                <input type="range" id="osc-w" min="0.4" max="5.0" step="0.05" value="2.4" />
+              </div>
+
+              <div class="telemetry-grid">
+                <div class="telemetry-item">
+                  <span class="telemetry-k">状態・レジーム</span>
+                  <span class="telemetry-v" id="osc-out-1">---</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">Q値 / 固有振動数</span>
+                  <span class="telemetry-v" id="osc-out-2">---</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">応答倍率 / $\omega_2$</span>
+                  <span class="telemetry-v" id="osc-out-3">---</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">位相遅れ $\delta$ / うなり</span>
+                  <span class="telemetry-v" id="osc-out-4">---</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 6: Angular Momentum, Central Force & Kepler Motion
+         ==================================================================== -->
+    <section class="chapter alt-band" id="central-force">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-eyebrow-row">
+            <p class="chapter-eyebrow">CHAPTER 06 · CENTRAL FORCES, KEPLER ORBITS &amp; SCATTERING</p>
+            <span class="level-tag level-univ">大学1〜2年</span>
+          </div>
+          <h2 class="chapter-title">角運動量・中心力・ケプラー運動とラザフォード散乱</h2>
+          <p class="chapter-intro">
+            ニュートン力学の最大の金字塔は、万有引力の法則 $F = -GMm/r^2$ からケプラーの3法則すべてを演繹したことです。大学力学では<strong>有効ポテンシャル法</strong>と<strong>ビネの公式</strong>を用いて、楕円・双曲線・近日点移動・原子核散乱までを統一的に解きます。
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>6.1 角運動量保存と有効ポテンシャル</h3>
+            <p>
+              原点から質点への位置ベクトル $\vec{r}$ に対し、角運動量 $\vec{L} = \vec{r}\times\vec{p}$ の時間変化はトルク（力のモーメント）$\vec{\tau} = \vec{r}\times\vec{F}$ に等しくなります。
+            </p>
+            <div class="formula-box">
+              <span class="formula-label">角運動量保存と面積速度一定（ケプラー第2法則）</span>
+              $$\frac{d\vec{L}}{dt} = \vec{r}\times\vec{F} = \vec{0} \;\Longrightarrow\; \vec{L} = \text{const.}, \qquad \frac{dA}{dt} = \frac{1}{2}r^2\dot{\theta} = \frac{L}{2m} = \text{const.}$$
+            </div>
+            <p>
+              $\vec{L}$ の向きが一定なので軌道は1つの平面内に拘束されます。さらに $\dot{\theta} = L/(mr^2)$ をエネルギー保存則に代入すると、3次元問題が1次元の動径問題へ帰着します。
+            </p>
+            <div class="formula-box is-warm">
+              <span class="formula-label">有効ポテンシャル $U_{\text{eff}}(r)$ と遠心力障壁</span>
+              $$E = \frac{1}{2}m\dot{r}^2 + U_{\text{eff}}(r), \qquad U_{\text{eff}}(r) = -\frac{GMm}{r} + \frac{L^2}{2mr^2}$$
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>6.2 ビネの公式・離心率・ベルトランの定理</h3>
+            <p>
+              変数変換 $u(\theta) = 1/r(\theta)$ により時間を消去すると、軌道の形そのものを決める<strong>ビネの方程式</strong>が得られます。逆二乗則では右辺が定数になるため、単振動と同じように即座に解けます。
+            </p>
+            <div class="formula-box is-teal">
+              <span class="formula-label">ビネの方程式と円錐曲線軌道（ケプラー第1・第3法則）</span>
+              $$\frac{d^2 u}{d\theta^2} + u = -\frac{m}{L^2 u^2}F(1/u) \;\xrightarrow{F=-k/r^2}\; r(\theta) = \frac{\ell}{1 + e\cos\theta}$$
+              $$e = \sqrt{1 + \frac{2EL^2}{mk^2}}, \qquad T^2 = \frac{4\pi^2}{GM}a^3$$
+            </div>
+            <ul>
+              <li>$e = 0$（$E = E_{\min}$）：円軌道 ／ $0 < e < 1$（$E < 0$）：楕円軌道 ／ $e = 1$（$E = 0$）：放物線 ／ $e > 1$（$E > 0$）：双曲線軌道。</li>
+              <li><strong>ベルトランの定理</strong>：すべての束縛軌道が閉じる中心力は $U \propto -1/r$ と $U \propto r^2$ だけ。べき指数が 2 からわずかにずれると<strong>近日点移動（歳差）</strong>が起こります。</li>
+              <li><strong>ラザフォード散乱</strong>：斥力 $F = +k/r^2$（$k=Z_1 Z_2 e^2/(4\pi\varepsilon_0)$）では常に双曲線散乱となり、$\tan(\theta/2) = \frac{k}{2Eb}$、$\frac{d\sigma}{d\Omega} = \left(\frac{k}{4E}\right)^2\frac{1}{\sin^4(\theta/2)}$ を与えます。</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Lab 6: Kepler & Effective Potential -->
+        <div class="lab-panel" id="sim-kepler">
+          <div class="lab-header">
+            <div>
+              <span class="lab-badge">INTERACTIVE LAB 06 · CENTRAL FORCE &amp; ORBITAL MECHANICS</span>
+              <h3 class="lab-title">中心力・有効ポテンシャル・近日点移動＆散乱ラボ</h3>
+              <p class="lab-desc">等時間ごとに塗り分けられる扇形面積がすべて等しいこと（ケプラー第2法則）や、力のべき指数を $2$ からずらした瞬間に近日点が回転し始める現象（ベルトランの定理）を確認できます。</p>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="preset-btn is-active" data-kep-preset="ellipse">ケプラー楕円</button>
+              <button type="button" class="preset-btn" data-kep-preset="circle">円軌道</button>
+              <button type="button" class="preset-btn" data-kep-preset="precession">近日点移動 ($r^{-2.16}$)</button>
+              <button type="button" class="preset-btn" data-kep-preset="rutherford">ラザフォード斥力散乱</button>
+            </div>
+          </div>
+
+          <div class="lab-layout">
+            <div>
+              <div class="canvas-frame">
+                <canvas id="canvas-kepler" aria-label="中心力軌道と有効ポテンシャルシミュレーション"></canvas>
+              </div>
+              <div class="legend-strip">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--primary-soft); border:1px solid var(--primary);"></span>等時間スイープ面積（一定）</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--warm);"></span>軌道 ＆ エネルギー準位 $E$</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--emerald);"></span>動径運動エネルギー $\frac{1}{2}m\dot{r}^2$</span>
+              </div>
+            </div>
+
+            <div class="lab-controls">
+              <div class="control-group">
+                <label class="control-label" for="kep-v"><span>初期接線速度 $v_0$</span><span class="control-val" id="kep-v-val">0.64</span></label>
+                <input type="range" id="kep-v" min="0.40" max="1.20" step="0.02" value="0.64" />
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="kep-alpha"><span>中心力のべき指数 $n$ ($F \propto r^{-n}$)</span><span class="control-val" id="kep-alpha-val">2.00</span></label>
+                <input type="range" id="kep-alpha" min="-0.20" max="0.30" step="0.02" value="0.00" />
+              </div>
+              <div class="lab-btn-row">
+                <button type="button" class="btn btn-secondary btn-sm" id="kep-reset">軌道リセット</button>
+              </div>
+              <div class="telemetry-grid">
+                <div class="telemetry-item">
+                  <span class="telemetry-k">離心率 $e$</span>
+                  <span class="telemetry-v" id="kep-out-ecc">---</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">角運動量 $L$</span>
+                  <span class="telemetry-v" id="kep-out-l">---</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">面積速度 $dA/dt$</span>
+                  <span class="telemetry-v" id="kep-out-area">---</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">軌道分類</span>
+                  <span class="telemetry-v" id="kep-out-kind">---</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 7: Non-Inertial Frames & Fictitious Forces
+         ==================================================================== -->
+    <section class="chapter" id="noninertial">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-eyebrow-row">
+            <p class="chapter-eyebrow">CHAPTER 07 · NON-INERTIAL FRAMES &amp; CORIOLIS EFFECT</p>
+            <span class="level-tag level-univ">大学2年</span>
+          </div>
+          <h2 class="chapter-title">非慣性系とみかけの力 — 遠心力・コリオリ力・フーコーの振り子</h2>
+          <p class="chapter-intro">
+            私たちが暮らす地球は角速度 $\Omega_\oplus \approx 7.29\times 10^{-5}\text{ rad/s}$ で自転する巨大な非慣性系です。回転座標系での時間微分演算子を導くことで、台風の渦巻きからフーコー振り子まで、すべての見かけの力が1本の方程式から導かれます。
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>7.1 回転座標系の時間微分演算子と4つの慣性力</h3>
+            <p>
+              慣性系に対して角速度ベクトル $\vec{\omega}(t)$ で回転する座標系において、任意のベクトル $\vec{A}$ の時間微分は次式で結ばれます：
+            </p>
+            <div class="formula-box">
+              <span class="formula-label">回転座標系の微分変換公式</span>
+              $$\left(\frac{d\vec{A}}{dt}\right)_{\text{inert}} = \left(\frac{d\vec{A}}{dt}\right)_{\text{rot}} + \vec{\omega}\times\vec{A}$$
+            </div>
+            <p>
+              これを位置ベクトル $\vec{r}'$ に2回適用して加速度を求め、並進加速度 $\vec{a}_0$ も含めて整理すると、回転系での完全な運動方程式が得られます。
+            </p>
+            <div class="formula-box is-warm">
+              <span class="formula-label">非慣性系（回転系）の運動方程式</span>
+              $$\begin{aligned} m\vec{a}' &= \vec{F} \underbrace{- m\vec{a}_0}_{\text{並進慣性力}} \underbrace{- 2m(\vec{\omega}\times\vec{v}')}_{\text{コリオリ力}} \\ &\quad \underbrace{- m\vec{\omega}\times(\vec{\omega}\times\vec{r}')}_{\text{遠心力}} \underbrace{- m(\dot{\vec{\omega}}\times\vec{r}')}_{\text{オイラー力}} \end{aligned}$$
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>7.2 地球自転が引き起こす物理現象</h3>
+            <ul>
+              <li>
+                <strong>低気圧（台風）の渦</strong>：北半球では水平運動する空気に進行方向右向きのコリオリ力が働きます。低気圧の中心へ吸い込まれる風が右へ逸れる結果、必ず<strong>反時計回りの渦</strong>が形成されます（南半球では時計回り）。
+              </li>
+              <li>
+                <strong>フーコーの振り子（Foucault Pendulum）</strong>：北緯 $\phi$ の地点での地球自転角速度の鉛直成分は $\Omega_z = \Omega_\oplus\sin\phi$。振り子の振動面は北半球で時計回りに回転し、1周の周期は $T = 24\text{ 時間} / \sin\phi$（北極で24時間、東京付近で約42時間、赤道では回転しない）。
+              </li>
+              <li>
+                <strong>自由落下の東向き偏倚</strong>：高さ $h$ から静かに落とした物体は、落下速度 $\vec{v}'$（鉛直下向き）に対するコリオリ力 $-2m\vec{\omega}\times\vec{v}'$ を受け、わずかに東へ $\Delta x = \frac{1}{3}\Omega_\oplus\cos\phi\sqrt{8h^3/g}$ だけ逸れて着地します。
+              </li>
+            </ul>
+            <div class="insight-box">
+              <strong>慣性系と回転系の統一視点</strong>：下の実験室で左右を見比べてみてください。慣性系では物体に力は一切働かず<strong>一直線に等速運動</strong>しているだけなのに、回転する円盤上の観測者から見るとまるで横向きに不思議な力（コリオリ力）が押しているかのように曲線を描きます。
+            </div>
+          </article>
+        </div>
+
+        <!-- Lab 7: Dual Inertial vs Rotating Frame & Foucault -->
+        <div class="lab-panel" id="sim-coriolis">
+          <div class="lab-header">
+            <div>
+              <span class="lab-badge">INTERACTIVE LAB 07 · CORIOLIS &amp; FOUCAULT PENDULUM</span>
+              <h3 class="lab-title">慣性系 vs 回転系 同期2画面ラボ ＆ フーコーの振り子</h3>
+              <p class="lab-desc">同じ物理現象を「静止観測者（左）」と「回転座標系（右）」で同時描画。モード切替で緯度 $\phi$ に応じたフーコー振り子の歳差も実験できます。</p>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="preset-btn is-active" data-cor-mode="disk">回転円盤（慣性系 vs 回転系）</button>
+              <button type="button" class="preset-btn" data-cor-mode="foucault">フーコーの振り子（緯度別）</button>
+              <button type="button" class="btn btn-primary btn-sm" id="cor-fire">再発射 / リセット</button>
+            </div>
+          </div>
+
+          <div class="lab-layout is-wide-canvas">
+            <div class="lab-dual-canvas">
+              <div class="canvas-frame">
+                <canvas id="canvas-cor-inert" aria-label="慣性系または地球緯度の可視化"></canvas>
+              </div>
+              <div class="canvas-frame">
+                <canvas id="canvas-cor-rot" aria-label="回転系またはフーコー振り子の可視化"></canvas>
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-top:16px; align-items:center;">
+              <div class="lab-controls">
+                <div class="control-group">
+                  <label class="control-label" for="cor-omega"><span id="cor-omega-label">円盤の回転角速度 $\omega$（反時計回り正）</span><span class="control-val" id="cor-omega-val">0.75 rad/s</span></label>
+                  <input type="range" id="cor-omega" min="-1.5" max="1.5" step="0.05" value="0.75" />
+                </div>
+                <div class="control-group">
+                  <label class="control-label" for="cor-speed"><span>発射初速 / 歳差スピード</span><span class="control-val" id="cor-speed-val">0.72</span></label>
+                  <input type="range" id="cor-speed" min="0.35" max="1.4" step="0.05" value="0.72" />
+                </div>
+              </div>
+
+              <div class="telemetry-grid cols-3">
+                <div class="telemetry-item">
+                  <span class="telemetry-k">角速度 $\omega$ / 緯度 $\phi$</span>
+                  <span class="telemetry-v" id="cor-out-1">---</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">コリオリ項 / $\Omega_z$</span>
+                  <span class="telemetry-v" id="cor-out-2">---</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">遠心加速度 / 1周周期</span>
+                  <span class="telemetry-v" id="cor-out-3">---</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 8: Rigid Body Mechanics, Inertia Tensor & Euler Equations
+         ==================================================================== -->
+    <section class="chapter alt-band" id="rigid-body">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-eyebrow-row">
+            <p class="chapter-eyebrow">CHAPTER 08 · RIGID BODY DYNAMICS &amp; EULER'S EQUATIONS</p>
+            <span class="level-tag level-adv">大学2〜3年（専門核心）</span>
+          </div>
+          <h2 class="chapter-title">剛体の力学 — 慣性モーメント・慣性テンソル・オイラー方程式</h2>
+          <p class="chapter-intro">
+            大学力学のハイライトである剛体力学は、任意の2点間距離が不変な6自由度系（並進3＋回転3）を扱います。固定軸まわりの慣性モーメントから、3次元空間での<strong>慣性テンソル $\mathbf{I}$</strong>、<strong>オイラーの運動方程式</strong>、そして無重力空間で衝撃的な180°反転を起こす<strong>ジャニベコフ効果（中間軸の定理）</strong>までを完全に攻略しましょう。
+          </p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:24px;">
+          <article class="card">
+            <h3>8.1 固定軸回転・慣性モーメントと2大定理</h3>
+            <p>
+              固定軸まわりの回転では、回転のしにくさ（並進での質量に相当）が<strong>慣性モーメント $I = \int r_\perp^2\,dm$</strong> で決まります。
+            </p>
+            <div class="formula-box">
+              <span class="formula-label">回転の運動方程式・回転エネルギー・無滑り転がり</span>
+              $$I\dot{\omega} = \tau, \qquad K_{\text{rot}} = \frac{1}{2}I\omega^2, \qquad a_{\text{roll}} = \frac{g\sin\theta}{1 + I/(MR^2)}$$
+            </div>
+            <ul>
+              <li><strong>平行軸の定理（シュタイナー）</strong>：$I = I_G + Md^2$（重心軸から距離 $d$ だけ平行移動）。</li>
+              <li><strong>垂直軸の定理（平面板）</strong>：$I_z = I_x + I_y$（面内直交2軸の和が法線軸に等しい）。</li>
+            </ul>
+            <p>
+              同じ質量 $M$・半径 $R$ でも、質量が中心近くに集まる中実球（$c=2/5$）は円環（$c=1$）より回転エネルギーに取られる割合が少ないため、斜面を転がすと必ず最速でゴールします。
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>8.2 3次元剛体：慣性テンソルとオイラー方程式</h3>
+            <p>
+              3次元で自由に回転する剛体では、角運動量 $\vec{L}$ と角速度 $\vec{\omega}$ は一般に<strong>平行ではなく</strong>、$3\times 3$ の実対称行列である<strong>慣性テンソル $\mathbf{I}$</strong> で結ばれます。
+            </p>
+            <div class="formula-box is-warm">
+              <span class="formula-label">慣性テンソルと主慣性軸でのオイラー方程式</span>
+              $$\vec{L} = \mathbf{I}\vec{\omega}, \qquad I_{ij} = \int (\delta_{ij}r^2 - x_i x_j)\,dm$$
+              $$\begin{cases} I_1\dot{\omega}_1 + (I_3 - I_2)\omega_2\omega_3 = \tau_1 \\ I_2\dot{\omega}_2 + (I_1 - I_3)\omega_3\omega_1 = \tau_2 \\ I_3\dot{\omega}_3 + (I_2 - I_1)\omega_1\omega_2 = \tau_3 \end{cases}$$
+            </div>
+            <p>
+              $\mathbf{I}$ は実対称行列なので必ず直交対角化でき、固有軸を<strong>主慣性軸</strong>、固有値を<strong>主慣性モーメント $(I_1, I_2, I_3)$</strong>と呼びます。
+            </p>
+            <div class="insight-box is-warm">
+              <strong>中間軸の定理（ジャニベコフ効果 / テニスラケット定理）</strong>：$I_1 < I_2 < I_3$ の自由剛体（$\vec{\tau}=\vec{0}$）は、最小軸 $I_1$ と最大軸 $I_3$ まわりでは安定に回転しますが、<strong>中間軸 $I_2$ まわりの回転だけは指数関数的に不安定</strong>になり、角運動量 $\vec{L}$ と回転エネルギー $T$ を厳密に保存したまま周期的に180°フリップを繰り返します！
+            </div>
+          </article>
+        </div>
+
+        <!-- Moment of Inertia Table -->
+        <div class="card" style="margin-bottom:26px;">
+          <h3>代表的な剛体の慣性モーメント一覧（大学定期試験・院試必携）</h3>
+          <p style="margin-bottom:14px;">質量 $M$、無次元係数 $c = I/(MR^2)$ が小さいほど斜面転がり加速度 $a = \frac{g\sin\theta}{1+c}$ が大きくなります。</p>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>剛体の形状</th>
+                  <th>回転軸</th>
+                  <th>慣性モーメント $I$</th>
+                  <th>係数 $c = I/(MR^2)$</th>
+                  <th>物理的ポイント・応用</th>
+                </tr>
+              </thead>
+              <tbody id="inertia-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Lab 8: Rigid Body Dual Lab (Rolling Race & 3D Dzhanibekov Euler RK4) -->
+        <div class="lab-panel" id="sim-rigid">
+          <div class="lab-header">
+            <div>
+              <span class="lab-badge">INTERACTIVE LAB 08 · RIGID BODY &amp; 3D EULER EQUATIONS</span>
+              <h3 class="lab-title">剛体力学デュアルラボ（斜面転がり競争 ＆ 3Dジャニベコフ効果）</h3>
+              <p class="lab-desc">タブ切替で「5種剛体の斜面転がり競争」と、クォータニオンRK4で厳密計算する「3D自由剛体オイラー方程式（中間軸の不安定反転）」を体験できます。</p>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="preset-btn is-active" data-rigid-mode="rolling">斜面転がり競争</button>
+              <button type="button" class="preset-btn" data-rigid-mode="dzhanibekov">3Dジャニベコフ効果 (オイラー方程式)</button>
+            </div>
+          </div>
+
+          <div class="lab-layout">
+            <div>
+              <div class="canvas-frame">
+                <canvas id="canvas-rigid" aria-label="剛体斜面転がりおよび3Dジャニベコフ効果シミュレーション"></canvas>
+              </div>
+              <div class="legend-strip">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--primary);"></span>並進エネルギー比 / $\omega_1$</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--warm);"></span>回転エネルギー比 / $\omega_2$（中間軸）</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--emerald);"></span>保存角運動量 $\vec{L}$</span>
+              </div>
+            </div>
+
+            <div class="lab-controls">
+              <!-- Controls for Rolling Race -->
+              <div id="rigid-rolling-controls" class="lab-controls">
+                <div class="control-group">
+                  <label class="control-label" for="rigid-angle"><span>斜面の傾斜角 $\theta$</span><span class="control-val" id="rigid-angle-val">26°</span></label>
+                  <input type="range" id="rigid-angle" min="10" max="50" step="1" value="26" />
+                </div>
+                <div class="lab-btn-row">
+                  <button type="button" class="btn btn-primary btn-sm" id="rigid-race-btn">同時スタート ▶</button>
+                </div>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin:0;">
+                  各ラベル下の棒グラフは「青：並進運動エネルギー比 $1/(1+c)$」「橙：回転運動エネルギー比 $c/(1+c)$」を示します。
+                </p>
+              </div>
+
+              <!-- Controls for 3D Euler Equations -->
+              <div id="rigid-euler-controls" class="lab-controls" hidden>
+                <div class="control-group">
+                  <span class="control-label"><span>初期スピン軸を選択（$I_1 &lt; I_2 &lt; I_3$）</span></span>
+                  <div class="preset-row">
+                    <button type="button" class="preset-btn" data-euler-axis="min">最小軸 $I_1$（安定）</button>
+                    <button type="button" class="preset-btn is-active" data-euler-axis="mid">中間軸 $I_2$（反転！）</button>
+                    <button type="button" class="preset-btn" data-euler-axis="max">最大軸 $I_3$（安定）</button>
+                  </div>
+                </div>
+                <div class="lab-btn-row">
+                  <button type="button" class="btn btn-primary btn-sm" id="rigid-euler-reset">初期スピン再投入 ▶</button>
+                </div>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin:0;">
+                  中間軸 $I_2$（赤い先端の柄）を回すと、エネルギー $T$ と角運動量 $|\vec{L}|$ を一定に保ったまま劇的に180°反転を繰り返します！
+                </p>
+              </div>
+
+              <div class="telemetry-grid cols-3">
+                <div class="telemetry-item">
+                  <span class="telemetry-k">判定 / 1位剛体</span>
+                  <span class="telemetry-v" id="rigid-out-1">---</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">中実球加速度 / $T$</span>
+                  <span class="telemetry-v" id="rigid-out-2">---</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-k">円環加速度 / $|\vec{L}|$</span>
+                  <span class="telemetry-v" id="rigid-out-3">---</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 9: Continuum Mechanics & Bridge to Modern Physics
+         ==================================================================== -->
+    <section class="chapter" id="bridge">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-eyebrow-row">
+            <p class="chapter-eyebrow">CHAPTER 09 · CONTINUUM MECHANICS &amp; BEYOND NEWTON</p>
+            <span class="level-tag level-adv">大学2〜3年・発展接続</span>
+          </div>
+          <h2 class="chapter-title">連続体・流体力学入門 ＆ 解析力学・現代物理への架け橋</h2>
+          <p class="chapter-intro">
+            剛体のように形が変わらない理想化を外すと、無限の自由度をもつ<strong>弾性体（弦・固体）</strong>と<strong>流体（水・空気）</strong>の力学へ広がります。さらにニュートン力学そのものを上位原理から再構築するのが<strong>解析力学</strong>、適用限界を超えた先に待つのが<strong>相対性理論</strong>と<strong>量子力学</strong>です。
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>9.1 弾性体と弦の波動方程式</h3>
+            <p>
+              張力 $T$・線密度 $\rho$ の弦を微小要素 $\Delta x$ に分割して $F=ma$ を適用すると、空間2階微分と時間2階微分を結ぶ<strong>波動方程式</strong>が生まれます。
+            </p>
+            <div class="formula-box">
+              $$\frac{\partial^2 u}{\partial t^2} = c^2 \frac{\partial^2 u}{\partial x^2}, \qquad c = \sqrt{\frac{T}{\rho}}$$
+            </div>
+            <p>
+              3次元固体では応力テンソル $\sigma_{ij}$ とひずみテンソル $\varepsilon_{ij}$ がヤング率 $E$・ポアソン比 $\nu$ を通じて結びつき、縦波（P波）と横波（S波）が伝播します。
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>9.2 流体力学：ベルヌーイとナビエ＝ストークス</h3>
+            <p>
+              流体粒子に追従する物質微分 $\frac{D\vec{v}}{Dt} = \frac{\partial\vec{v}}{\partial t} + (\vec{v}\cdot\nabla)\vec{v}$ を使って $F=ma$ を書くと、流体力学の支配方程式になります。
+            </p>
+            <div class="formula-box is-teal">
+              $$\rho\left(\frac{\partial\vec{v}}{\partial t} + (\vec{v}\cdot\nabla)\vec{v}\right) = -\nabla p + \mu\nabla^2\vec{v} + \rho\vec{g}$$
+              $$p + \frac{1}{2}\rho v^2 + \rho g z = \text{const.}\;\;(\text{非粘性・定常})$$
+            </div>
+            <p>
+              慣性力と粘性力の比である無次元数<strong>レイノルズ数 $\text{Re} = \rho U L / \mu$</strong> が小さいと層流、大きいと乱流へと遷移します。
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>9.3 ニュートン力学の限界と次のステップ</h3>
+            <p>
+              古典力学は日常スケールから惑星探査まで驚異的精度を誇りますが、極限領域ではより深い理論へ引き継がれます。
+            </p>
+            <ul>
+              <li><strong>束縛系・対称性の体系化</strong>：ラグランジアン $L=T-U$ と最小作用の原理 $\delta S=0$（<strong>解析力学</strong>）</li>
+              <li><strong>高速・強重力（$v\sim c$）</strong>：時間・空間の統一とローレンツ変換（<strong>相対性理論</strong>）</li>
+              <li><strong>極微スケール（$\Delta x\Delta p \sim \hbar$）</strong>：波動関数とシュレーディンガー方程式（<strong>量子力学</strong>）</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Sister Sites Learning Progression -->
+        <div class="bridge-links">
+          <a class="bridge-card" href="https://pg-darksan.github.io/analytical-mechanics/" target="_blank" rel="noopener noreferrer">
+            <span class="bridge-card-tag">NEXT STEP 01 · 姉妹サイト</span>
+            <strong>解析力学アトラス ↗</strong>
+            <p>最小作用の原理・オイラー＝ラグランジュ方程式・ネーターの定理・ハミルトン力学と位相空間へ進む。</p>
+          </a>
+          <a class="bridge-card" href="https://pg-darksan.github.io/quantum-mechanics/" target="_blank" rel="noopener noreferrer">
+            <span class="bridge-card-tag">NEXT STEP 02 · 姉妹サイト</span>
+            <strong>量子力学アトラス ↗</strong>
+            <p>波動と粒子の二重性・シュレーディンガー方程式・不確定性原理・量子トンネル効果をシミュレーションで学ぶ。</p>
+          </a>
+          <a class="bridge-card" href="https://pg-darksan.github.io/linear-algebra/" target="_blank" rel="noopener noreferrer">
+            <span class="bridge-card-tag">MATH FOUNDATION · 姉妹サイト</span>
+            <strong>線形代数アトラス ↗</strong>
+            <p>連成振動の固有値問題や慣性テンソルの対角化（スペクトル定理）を支える線形代数を完全理解する。</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 10: Interactive Quiz (24 Qs) & Searchable Glossary (40 Terms)
+         ==================================================================== -->
+    <section class="chapter alt-band" id="quiz">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-eyebrow-row">
+            <p class="chapter-eyebrow">CHAPTER 10 · PRACTICE QUIZ &amp; FORMULA GLOSSARY</p>
+            <span class="level-tag level-univ">高校基礎〜大学院試レベル</span>
+          </div>
+          <h2 class="chapter-title">力学マスター演習クイズ（24問）＆ 用語・公式辞典（40語）</h2>
+          <p class="chapter-intro">
+            学んだ概念と導出を4択クイズでチェックしましょう。カテゴリ別の重点演習や、間違えた問題だけを解き直す弱点復習モードを備えています。
+          </p>
+        </div>
+
+        <!-- Quiz Shell -->
+        <div class="quiz-shell" style="margin-bottom:54px;">
+          <div class="preset-row" id="quiz-cat-bar" aria-label="クイズカテゴリ選択"></div>
+          <div class="quiz-progress-track">
+            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+          </div>
+          <div class="quiz-top-meta">
+            <span id="quiz-counter-label">読み込み中...</span>
+            <span>すべての問題に詳しい数式解説つき</span>
+          </div>
+          <div id="quiz-stage"></div>
+        </div>
+
+        <!-- Searchable Glossary -->
+        <div id="glossary">
+          <div class="chapter-header" style="margin-bottom:20px;">
+            <p class="chapter-eyebrow">GLOSSARY &amp; FORMULA REFERENCE</p>
+            <h3 class="chapter-title" style="font-size:1.55rem;">力学用語・重要公式辞典（全40語）</h3>
+          </div>
+
+          <div class="glossary-toolbar">
+            <div class="search-input-wrap">
+              <span class="search-input-icon" aria-hidden="true">⌕</span>
+              <input
+                type="search"
+                class="search-input"
+                id="glossary-search-input"
+                placeholder="用語・英語名・キーワードで絞り込み（例：コリオリ、テンソル、Binet）"
+                aria-label="力学用語を検索"
+              />
+            </div>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin:0;" id="glossary-count-label">40 語を表示中</p>
+          </div>
+
+          <div class="preset-row" id="glossary-cat-bar" style="margin-bottom:18px;"></div>
+          <div class="glossary-grid" id="glossary-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 2: Compact PR Strip before Footer
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー案内：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-compact">
+          <div class="sponsor-compact-left">
+            <img
+              class="sponsor-compact-logo"
+              src="./assets/hisator-logo.png"
+              width="46"
+              height="46"
+              alt="HisatorNotebook"
+              decoding="async"
+            />
+            <div class="sponsor-compact-text">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px;">
+                <span class="sponsor-pr-badge">PR · 広告</span>
+                <span style="font-size:0.76rem;color:var(--text-muted);">Windows / Android 対応</span>
+              </div>
+              <h3>学んだ大学力学を「自分だけの知識マップ」に整理しませんか？ — HisatorNotebook</h3>
+              <p>マインドマップ・PDF直接書き込み・広告なし動画学習・3大AI・4画面分割を1つに統合。無料版からすぐ始められます。</p>
+            </div>
+          </div>
+          <a
+            class="btn btn-warm btn-sm"
+            id="ad-bottom-cta"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            hisator-notebook.com を見る ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ======================================================================
+       Site Footer with Live Visitor Counter Panel
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="#top">
+            <img class="brand-mark" src="./favicon.svg" width="30" height="30" alt="" />
+            <span class="brand-text">
+              <span class="brand-title">力学アトラス</span>
+              <span class="brand-sub">Classical Mechanics Atlas</span>
+            </span>
+          </a>
+          <p class="footer-brand-desc">
+            高校物理の基礎から大学理工系の力学（極座標・微分方程式・保存力・質点系・振動共鳴・中心力・非慣性系・剛体慣性テンソルとオイラー方程式・連続体入門）までを、9つのRK4シミュレーションと厳密な数式で学べる無料Web教材です。
+          </p>
+        </div>
+
+        <!-- Live Visitor Counter Panel (Total + Today JST + Personal) -->
+        <div class="visitor-counter-panel" aria-label="来客数カウンター">
+          <div class="vc-box">
+            <span class="vc-box-label">
+              <span class="vc-live-dot" id="vc-status-dot" aria-hidden="true"></span>
+              累計来客数
+            </span>
+            <span class="vc-box-num mono" id="footer-visitor-count">---</span>
+            <span class="vc-box-sub" id="vc-status-note">リアルタイム集計中</span>
+          </div>
+          <div class="vc-box">
+            <span class="vc-box-label">本日の来客数</span>
+            <span class="vc-box-num mono" id="footer-today-count">---</span>
+            <span class="vc-box-sub" id="vc-today-date">JST 集計</span>
+          </div>
+          <div class="vc-box">
+            <span class="vc-box-label">あなたの訪問回数</span>
+            <span class="vc-box-num mono" id="personal-visit-count">1</span>
+            <span class="vc-box-sub">このブラウザでの記録</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 力学アトラス (Classical Mechanics Atlas). All rights reserved.</span>
+        <div class="footer-links">
+          <a
+            class="footer-ad-link"
+            id="footer-ad-link"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            <img src="./assets/hisator-logo.png" width="18" height="18" alt="" decoding="async" />
+            <span>HisatorNotebook</span>
+            <span class="sponsor-pr-badge" style="font-size:0.62rem;padding:1px 5px;">広告</span>
+          </a>
+          <a href="https://github.com/PG-Darksan/mechanics" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="#top">ページ先頭へ ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Search Modal (Ctrl+K / /) -->
+  <div class="modal-backdrop" id="search-modal-backdrop" hidden>
+    <div class="search-modal" role="dialog" aria-modal="true" aria-label="サイト内検索">
+      <div class="search-modal-head">
+        <span aria-hidden="true" style="color:var(--text-muted);">⌕</span>
+        <input
+          type="search"
+          id="global-search-input"
+          placeholder="章・シミュレーター・力学用語を検索（例：コリオリ、剛体、ケプラー）"
+          autocomplete="off"
+        />
+        <button type="button" class="icon-btn" id="close-search-btn" aria-label="検索を閉じる">ESC</button>
+      </div>
+      <div class="search-modal-results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./data.js"></script>
+  <script src="./simulators.js"></script>
+  <script src="./counter.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
