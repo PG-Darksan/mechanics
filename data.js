@@ -17,7 +17,7 @@ window.MECH_DATA = (function () {
       level: "大学1年",
       title: "粘性抵抗（線形）と慣性抵抗（二次）の微分方程式",
       summary:
-        "高校では無視する空気抵抗を入れると、加速度が速度の関数になり微分方程式の出番になります。低速・微小粒子ではストークス則（線形抵抗 $-bv$）、高速・日常物体ではニュートン抵抗（二次抵抗 $-cv^2$）が支配的です。",
+        "高校では無視する空気抵抗を入れると、加速度が速度の関数になり微分方程式が必要になる。低速・微小粒子ではストークス則（線形抵抗 $-bv$）、高速・日常物体ではニュートン抵抗（二次抵抗 $-cv^2$）が支配的",
       formulaLabel: "線形抵抗モデル（鉛直下向き正）",
       formula:
         "$$m\\frac{dv}{dt} = mg - bv \\;\\Longrightarrow\\; v(t) = v_{\\infty}\\left(1 - e^{-t/\\tau}\\right), \\quad v_{\\infty} = \\frac{mg}{b}, \\; \\tau = \\frac{m}{b}$$",
@@ -36,7 +36,7 @@ window.MECH_DATA = (function () {
       level: "大学1〜2年",
       title: "質量が時間変化する系 — ツィオルコフスキーの公式",
       summary:
-        "燃料を噴射するロケットは質量 $m(t)$ が減少する開放系です。$F=ma$ をそのまま適用すると誤りやすく、運動量の収支 $\\Delta \\vec{p} = \\vec{F}_{\\text{ext}}\\Delta t$ から丁寧に導出するのが大学力学の鉄則です。",
+        "燃料を噴射するロケットは質量 $m(t)$ が減少する開放系。$F=ma$ をそのまま適用すると誤りやすく、運動量の収支 $\\Delta \\vec{p} = \\vec{F}_{\\text{ext}}\\Delta t$ から導出するのが大学力学の基本",
       formulaLabel: "無重力・無外力空間でのロケット運動方程式",
       formula:
         "$$m\\frac{dv}{dt} = -u_{\\text{ex}}\\frac{dm}{dt} \\;\\Longrightarrow\\; \\Delta v = u_{\\text{ex}}\\ln\\!\\left(\\frac{m_0}{m}\\right)$$",
@@ -55,7 +55,7 @@ window.MECH_DATA = (function () {
       level: "高校〜大学1年",
       title: "静止摩擦の不等式条件と動摩擦によるエネルギー散逸",
       summary:
-        "垂直抗力や静止摩擦力は「運動を束縛するために必要なだけ生じる力」であり、大きさは運動方程式と幾何学的束縛条件から後から決まります。",
+        "垂直抗力や静止摩擦力は「運動を束縛するために必要なだけ生じる力」で、大きさは運動方程式と幾何学的束縛条件から後から決まる",
       formulaLabel: "クーロン摩擦モデル（斜面角 $\\theta$）",
       formula:
         "$$f_{\\text{static}} \\le \\mu_s N \\quad (\\tan\\theta_c = \\mu_s), \\qquad f_{\\text{kinetic}} = \\mu_k N = \\mu_k mg\\cos\\theta$$",
@@ -74,7 +74,7 @@ window.MECH_DATA = (function () {
       level: "大学1〜2年",
       title: "仕事をしない力 — ローレンツ力によるサイクロトロン運動",
       summary:
-        "磁場 $\\vec{B}$ 中の荷電粒子に働く力 $\\vec{F}=q\\vec{v}\\times\\vec{B}$ は常に速度 $\\vec{v}$ に直交するため仕事を一切せず、粒子の速さを保ったまま円運動・らせん運動を生み出します。",
+        "磁場 $\\vec{B}$ 中の荷電粒子に働く力 $\\vec{F}=q\\vec{v}\\times\\vec{B}$ は常に速度 $\\vec{v}$ に直交するため仕事をせず、粒子の速さを保ったまま円運動・らせん運動を生む",
       formulaLabel: "磁場中の運動方程式と仕事率",
       formula:
         "$$m\\frac{d\\vec{v}}{dt} = q\\vec{v}\\times\\vec{B}, \\qquad \\frac{dK}{dt} = \\vec{v}\\cdot(q\\vec{v}\\times\\vec{B}) = 0$$",
@@ -149,7 +149,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 1,
       explanation:
-        "速度 $\\vec{v} = \\dot{r}\\hat{e}_r + r\\dot{\\theta}\\hat{e}_\\theta$ を時間微分し、基底ベクトルの微分公式 $\\dot{\\hat{e}}_r = \\dot{\\theta}\\hat{e}_\\theta,\\; \\dot{\\hat{e}}_\\theta = -\\dot{\\theta}\\hat{e}_r$ を使うと $\\vec{a} = (\\ddot{r} - r\\dot{\\theta}^2)\\hat{e}_r + (r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta})\\hat{e}_\\theta$ となります。係数 2 のついた $2\\dot{r}\\dot{\\theta}$ がコリオリ加速度項で、$\\frac{1}{r}\\frac{d}{dt}(r^2\\dot{\\theta})$ とも書けます。"
+        "速度 $\\vec{v} = \\dot{r}\\hat{e}_r + r\\dot{\\theta}\\hat{e}_\\theta$ を時間微分し、基底ベクトルの微分公式 $\\dot{\\hat{e}}_r = \\dot{\\theta}\\hat{e}_\\theta,\\; \\dot{\\hat{e}}_\\theta = -\\dot{\\theta}\\hat{e}_r$ を使うと $\\vec{a} = (\\ddot{r} - r\\dot{\\theta}^2)\\hat{e}_r + (r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta})\\hat{e}_\\theta$。係数 2 のついた $2\\dot{r}\\dot{\\theta}$ がコリオリ加速度項で、$\\frac{1}{r}\\frac{d}{dt}(r^2\\dot{\\theta})$ とも書ける"
     },
     {
       id: 2,
@@ -164,7 +164,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 0,
       explanation:
-        "運動方程式は $m\\frac{dv}{dt} = mg - bv$ です。終端速度では加速度 $\\frac{dv}{dt} = 0$ となるため $mg - bv_\\infty = 0 \\Rightarrow v_\\infty = \\frac{mg}{b}$ です。なお、抵抗力が速度の2乗に比例する $-cv^2$ の場合は $\\sqrt{mg/c}$ になります。"
+        "運動方程式は $m\\frac{dv}{dt} = mg - bv$。終端速度では加速度 $\\frac{dv}{dt} = 0$ なので $mg - bv_\\infty = 0 \\Rightarrow v_\\infty = \\frac{mg}{b}$。抵抗力が速度の2乗に比例する $-cv^2$ の場合は $\\sqrt{mg/c}$"
     },
     {
       id: 3,
@@ -179,7 +179,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 1,
       explanation:
-        "接線単位ベクトル $\\hat{t}$ と主法線単位ベクトル $\\hat{n}$ は互いに直交し、$\\vec{a} = \\dot{v}\\hat{t} + \\frac{v^2}{\\rho}\\hat{n}$ と分解されます（フレネ＝セレの公式）。直交成分の合成なので大きさは $\\sqrt{\\dot{v}^2 + (v^2/\\rho)^2}$ です。"
+        "接線単位ベクトル $\\hat{t}$ と主法線単位ベクトル $\\hat{n}$ は互いに直交し、$\\vec{a} = \\dot{v}\\hat{t} + \\frac{v^2}{\\rho}\\hat{n}$ と分解される（フレネ＝セレの公式）。直交成分の合成なので大きさは $\\sqrt{\\dot{v}^2 + (v^2/\\rho)^2}$"
     },
     {
       id: 4,
@@ -194,7 +194,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 1,
       explanation:
-        "ツィオルコフスキーのロケット方程式 $\\Delta v = u_{\\text{ex}}\\ln(m_0/m)$ に $m = m_0/e$ を代入すると $\\ln(e) = 1$ なので $\\Delta v = u_{\\text{ex}}$ となります。全質量の約63%を燃料として噴射して初めて噴射速度と同じ速さに到達します。"
+        "ツィオルコフスキーのロケット方程式 $\\Delta v = u_{\\text{ex}}\\ln(m_0/m)$ に $m = m_0/e$ を代入すると $\\ln(e) = 1$ なので $\\Delta v = u_{\\text{ex}}$。全質量の約63%を燃料として噴射して初めて噴射速度と同じ速さに到達する"
     },
 
     // 2. エネルギー・衝突 (5問)
@@ -211,7 +211,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 1,
       explanation:
-        "保存力はポテンシャル $U$ を用いて $\\vec{F} = -\\nabla U$ と書けます。恒等式 $\\nabla \\times (\\nabla U) \\equiv \\vec{0}$ およびストークスの定理より、単連結領域では $\\nabla \\times \\vec{F} = \\vec{0}$（回転がゼロ）が保存力の必要十分条件です。"
+        "保存力はポテンシャル $U$ を用いて $\\vec{F} = -\\nabla U$ と書ける。恒等式 $\\nabla \\times (\\nabla U) \\equiv \\vec{0}$ とストークスの定理より、単連結領域では $\\nabla \\times \\vec{F} = \\vec{0}$（回転がゼロ）が保存力の必要十分条件"
     },
     {
       id: 6,
@@ -226,7 +226,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 1,
       explanation:
-        "平衡条件 $U'(x) = 4ax^3 - 2bx = 2x(2ax^2 - b) = 0$ より $x = 0, \\pm\\sqrt{b/(2a)}$。2階微分は $U''(x) = 12ax^2 - 2b$ であり、$x=0$ では $U''(0) = -2b < 0$（不安定）、$x = \\pm\\sqrt{b/(2a)}$ では $U'' = 4b > 0$（極小＝安定平衡）となります。"
+        "平衡条件 $U'(x) = 4ax^3 - 2bx = 2x(2ax^2 - b) = 0$ より $x = 0, \\pm\\sqrt{b/(2a)}$。2階微分は $U''(x) = 12ax^2 - 2b$。$x=0$ では $U''(0) = -2b < 0$（不安定）、$x = \\pm\\sqrt{b/(2a)}$ では $U'' = 4b > 0$（極小＝安定平衡）"
     },
     {
       id: 7,
@@ -241,7 +241,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 2,
       explanation:
-        "運動量保存より $\\vec{v}_0 = \\vec{v}_1 + \\vec{v}_2$。両辺の2乗をとると $v_0^2 = v_1^2 + v_2^2 + 2\\vec{v}_1\\cdot\\vec{v}_2$。一方、完全弾性衝突のエネルギー保存より $v_0^2 = v_1^2 + v_2^2$。したがって $\\vec{v}_1\\cdot\\vec{v}_2 = 0$、すなわち必ず $90^\\circ$ で直交します（ビリヤードの基本原理）。"
+        "運動量保存より $\\vec{v}_0 = \\vec{v}_1 + \\vec{v}_2$。両辺の2乗をとると $v_0^2 = v_1^2 + v_2^2 + 2\\vec{v}_1\\cdot\\vec{v}_2$。完全弾性衝突のエネルギー保存より $v_0^2 = v_1^2 + v_2^2$。したがって $\\vec{v}_1\\cdot\\vec{v}_2 = 0$、つまり必ず $90^\\circ$ で直交する（ビリヤードの基本原理）"
     },
     {
       id: 8,
@@ -256,7 +256,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 2,
       explanation:
-        "相対座標 $\\vec{r} = \\vec{r}_1 - \\vec{r}_2$ について $\\ddot{\\vec{r}} = \\frac{\\vec{F}_{12}}{m_1} - \\frac{-\\vec{F}_{12}}{m_2} = \\left(\\frac{1}{m_1} + \\frac{1}{m_2}\\right)\\vec{F}_{12}$ となるため、$\\frac{1}{\\mu} = \\frac{1}{m_1} + \\frac{1}{m_2}$ すなわち $\\mu = \\frac{m_1 m_2}{m_1 + m_2}$ となります。"
+        "相対座標 $\\vec{r} = \\vec{r}_1 - \\vec{r}_2$ について $\\ddot{\\vec{r}} = \\frac{\\vec{F}_{12}}{m_1} - \\frac{-\\vec{F}_{12}}{m_2} = \\left(\\frac{1}{m_1} + \\frac{1}{m_2}\\right)\\vec{F}_{12}$ となるため、$\\frac{1}{\\mu} = \\frac{1}{m_1} + \\frac{1}{m_2}$、すなわち $\\mu = \\frac{m_1 m_2}{m_1 + m_2}$"
     },
     {
       id: 9,
@@ -271,7 +271,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 1,
       explanation:
-        "$\\vec{v}_i = \\vec{V}_G + \\vec{v}_i'$ を $K = \\sum \\frac{1}{2}m_i v_i^2$ に代入すると、交差項 $\\vec{V}_G\\cdot\\sum m_i \\vec{v}_i'$ は重心の定義よりゼロになるため、$K = \\frac{1}{2}M V_G^2 + \\sum \\frac{1}{2}m_i v_i'^2$ と綺麗に分離されます。"
+        "$\\vec{v}_i = \\vec{V}_G + \\vec{v}_i'$ を $K = \\sum \\frac{1}{2}m_i v_i^2$ に代入すると、交差項 $\\vec{V}_G\\cdot\\sum m_i \\vec{v}_i'$ は重心の定義よりゼロになり、$K = \\frac{1}{2}M V_G^2 + \\sum \\frac{1}{2}m_i v_i'^2$ と分離される"
     },
 
     // 3. 振動・共鳴 (4問)
@@ -288,7 +288,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 1,
       explanation:
-        "特性方程式 $\\lambda^2 + 2\\gamma\\lambda + \\omega_0^2 = 0$ の判別式 $D/4 = \\gamma^2 - \\omega_0^2 = 0$、すなわち $\\gamma = \\omega_0$ が臨界減衰です。$\\gamma < \\omega_0$ は減衰振動、$\\gamma > \\omega_0$ は過減衰となり収束が遅くなります。"
+        "特性方程式 $\\lambda^2 + 2\\gamma\\lambda + \\omega_0^2 = 0$ の判別式 $D/4 = \\gamma^2 - \\omega_0^2 = 0$、すなわち $\\gamma = \\omega_0$ が臨界減衰。$\\gamma < \\omega_0$ は減衰振動、$\\gamma > \\omega_0$ は過減衰で収束が遅くなる"
     },
     {
       id: 11,
@@ -303,7 +303,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 2,
       explanation:
-        "位相遅れは $\\tan\\delta = \\frac{2\\gamma\\omega}{\\omega_0^2 - \\omega^2}$ で与えられます。$\\omega = \\omega_0$ では分母が 0 となり $\\delta = \\pi/2$（90°遅れ）。このとき速度 $\\dot{x}(t)$ が外力と完全に同位相になり、外力が1周期あたりに行う仕事（エネルギー吸収）が最大になります。"
+        "位相遅れは $\\tan\\delta = \\frac{2\\gamma\\omega}{\\omega_0^2 - \\omega^2}$ で与えられる。$\\omega = \\omega_0$ では分母が 0 となり $\\delta = \\pi/2$（90°遅れ）。このとき速度 $\\dot{x}(t)$ が外力と完全に同位相になり、外力が1周期あたりに行う仕事（エネルギー吸収）が最大になる"
     },
     {
       id: 12,
@@ -318,7 +318,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 1,
       explanation:
-        "$Q = \\frac{\\omega_0}{2\\gamma}$ は「1ラジアン振動する間に蓄えたエネルギーと散逸するエネルギーの比」に等しく、弱減衰では共鳴曲線の半値全幅 $\\Delta\\omega$ に対し $Q \\approx \\omega_0/\\Delta\\omega$ が成り立ちます。臨界減衰では $Q = 1/2$ です。"
+        "$Q = \\frac{\\omega_0}{2\\gamma}$ は「1ラジアン振動する間に蓄えたエネルギーと散逸するエネルギーの比」に等しい。弱減衰では共鳴曲線の半値全幅 $\\Delta\\omega$ に対し $Q \\approx \\omega_0/\\Delta\\omega$ が成り立つ。臨界減衰では $Q = 1/2$"
     },
     {
       id: 13,
@@ -333,7 +333,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 0,
       explanation:
-        "同相モード（$x_1 = x_2$）では中央ばねが伸縮しないため $\\omega_1 = \\sqrt{k/m}$。逆相モード（$x_1 = -x_2$）では中央ばねが $2x_1$ 伸縮するため復元力が $(k + 2k_c)x_1$ となり、$\\omega_2 = \\sqrt{(k + 2k_c)/m}$ になります。"
+        "同相モード（$x_1 = x_2$）では中央ばねが伸縮しないため $\\omega_1 = \\sqrt{k/m}$。逆相モード（$x_1 = -x_2$）では中央ばねが $2x_1$ 伸縮するため復元力が $(k + 2k_c)x_1$ となり、$\\omega_2 = \\sqrt{(k + 2k_c)/m}$"
     },
 
     // 4. 中心力・ケプラー (4問)
@@ -350,7 +350,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 2,
       explanation:
-        "中心力場ではトルク $\\vec{\\tau} = \\vec{r}\\times\\vec{F} = \\vec{0}$ のため角運動量 $\\vec{L} = m\\vec{r}\\times\\vec{v}$ が保存します。面積速度は $\\frac{dA}{dt} = \\frac{1}{2}|\\vec{r}\\times\\vec{v}| = \\frac{L}{2m}$ なので、角運動量保存がそのまま面積速度一定を意味します。"
+        "中心力場ではトルク $\\vec{\\tau} = \\vec{r}\\times\\vec{F} = \\vec{0}$ のため角運動量 $\\vec{L} = m\\vec{r}\\times\\vec{v}$ が保存する。面積速度は $\\frac{dA}{dt} = \\frac{1}{2}|\\vec{r}\\times\\vec{v}| = \\frac{L}{2m}$ なので、角運動量保存がそのまま面積速度一定を意味する"
     },
     {
       id: 15,
@@ -365,7 +365,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 1,
       explanation:
-        "全エネルギー $E = \\frac{1}{2}m\\dot{r}^2 + \\frac{1}{2}mr^2\\dot{\\theta}^2 - \\frac{GMm}{r}$ に $L = mr^2\\dot{\\theta}$ を代入すると、$E = \\frac{1}{2}m\\dot{r}^2 + \\left(-\\frac{GMm}{r} + \\frac{L^2}{2mr^2}\\right)$ となります。第2項 $+\\frac{L^2}{2mr^2}$ は正の遠心力障壁であり、$L\\neq 0$ の惑星が太陽に墜落するのを防ぎます。"
+        "全エネルギー $E = \\frac{1}{2}m\\dot{r}^2 + \\frac{1}{2}mr^2\\dot{\\theta}^2 - \\frac{GMm}{r}$ に $L = mr^2\\dot{\\theta}$ を代入すると、$E = \\frac{1}{2}m\\dot{r}^2 + \\left(-\\frac{GMm}{r} + \\frac{L^2}{2mr^2}\\right)$。第2項 $+\\frac{L^2}{2mr^2}$ は正の遠心力障壁で、$L\\neq 0$ の惑星が太陽に墜落するのを防ぐ"
     },
     {
       id: 16,
@@ -380,7 +380,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 0,
       explanation:
-        "円軌道条件 $m v_1^2 / R = GMm/R^2$ より $v_1 = \\sqrt{GM/R}$。一方、無限遠でのエネルギー $E = 0$ 条件 $\\frac{1}{2}m v_2^2 - GMm/R = 0$ より $v_2 = \\sqrt{2GM/R}$。よって $v_2 / v_1 = \\sqrt{2} \\approx 1.414$ です。"
+        "円軌道条件 $m v_1^2 / R = GMm/R^2$ より $v_1 = \\sqrt{GM/R}$。無限遠でのエネルギー $E = 0$ の条件 $\\frac{1}{2}m v_2^2 - GMm/R = 0$ より $v_2 = \\sqrt{2GM/R}$。よって $v_2 / v_1 = \\sqrt{2} \\approx 1.414$"
     },
     {
       id: 17,
@@ -395,7 +395,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 0,
       explanation:
-        "中心力場で任意の束縛軌道が閉じるのは、ケプラー問題（$U=-k/r$、ルンゲ＝レンツベクトル保存）と3次元等方調和振動子（$U=\\frac{1}{2}kr^2$）の2つだけです。一般相対論の補正や他惑星の摂動が入ると逆二乗則からわずかにずれ、水星の近日点移動が生じます。"
+        "中心力場で任意の束縛軌道が閉じるのは、ケプラー問題（$U=-k/r$、ルンゲ＝レンツベクトル保存）と3次元等方調和振動子（$U=\\frac{1}{2}kr^2$）の2つだけ。一般相対論の補正や他惑星の摂動が入ると逆二乗則からわずかにずれ、水星の近日点移動が生じる"
     },
 
     // 5. 非慣性系・剛体 (5問)
@@ -412,7 +412,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 1,
       explanation:
-        "回転系の加速度変換より、見かけの力はコリオリ力 $-2m(\\vec{\\omega}\\times\\vec{v}')$ と遠心力 $-m\\vec{\\omega}\\times(\\vec{\\omega}\\times\\vec{r}')$ です。係数 2 が重要で、北半球では水平運動する物体を進行方向に対して右向きに曲げます。"
+        "回転系の加速度変換より、見かけの力はコリオリ力 $-2m(\\vec{\\omega}\\times\\vec{v}')$ と遠心力 $-m\\vec{\\omega}\\times(\\vec{\\omega}\\times\\vec{r}')$。係数 2 が重要で、北半球では水平運動する物体を進行方向に対して右向きに曲げる"
     },
     {
       id: 19,
@@ -427,7 +427,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 1,
       explanation:
-        "地球自転角速度の鉛直上向き成分は $\\Omega_z = \\Omega \\sin\\phi$ であるため、振動面は北半球で時計回りに角速度 $\\Omega\\sin\\phi$ で回転します。したがって1回転周期は $T_0 / \\sin\\phi$（北極で24時間、北緯35°の東京で約41.8時間、赤道では回転しない）となります。"
+        "地球自転角速度の鉛直上向き成分は $\\Omega_z = \\Omega \\sin\\phi$ なので、振動面は北半球で時計回りに角速度 $\\Omega\\sin\\phi$ で回転する。1回転周期は $T_0 / \\sin\\phi$（北極で24時間、北緯35°の東京で約41.8時間、赤道では回転しない）"
     },
     {
       id: 20,
@@ -442,7 +442,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 0,
       explanation:
-        "無滑り転がりの重心加速度は $a = \\frac{g\\sin\\theta}{1 + I/(MR^2)}$ となり、質量 $M$ や半径 $R$ の大きさには依らず、無次元係数 $c = I/(MR^2)$ が小さいほど速くなります。中実球は $c = 2/5 = 0.4$ で最小のため、並進エネルギーへの分配割合が最大になり最速でゴールします。"
+        "無滑り転がりの重心加速度は $a = \\frac{g\\sin\\theta}{1 + I/(MR^2)}$ で、質量 $M$ や半径 $R$ によらず、無次元係数 $c = I/(MR^2)$ が小さいほど速い。中実球は $c = 2/5 = 0.4$ で最小のため、並進エネルギーへの分配割合が最大になり最速でゴールする"
     },
     {
       id: 21,
@@ -457,7 +457,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 1,
       explanation:
-        "シュタイナーの平行軸の定理 $I = I_G + Md^2$ です。任意の平行軸の組の中で、重心を通る軸の慣性モーメント $I_G$ が必ず最小になることもこの式から直ちに分かります。"
+        "シュタイナーの平行軸の定理 $I = I_G + Md^2$。任意の平行軸の組の中で、重心を通る軸の慣性モーメント $I_G$ が必ず最小になることもこの式から分かる"
     },
     {
       id: 22,
@@ -472,7 +472,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 1,
       explanation:
-        "自由オイラー方程式を線形安定性解析すると、第2主軸（中間軸 $I_2$）まわりの微小摂動に対して $\\ddot{\\delta\\omega}_1 = +\\frac{(I_2-I_1)(I_3-I_2)}{I_1 I_3}\\Omega^2 \\delta\\omega_1$ と符号が正（指数関数的増大）になります。これを「中間軸の定理（テニスラケット定理）」と呼びます。"
+        "自由オイラー方程式を線形安定性解析すると、第2主軸（中間軸 $I_2$）まわりの微小摂動に対して $\\ddot{\\delta\\omega}_1 = +\\frac{(I_2-I_1)(I_3-I_2)}{I_1 I_3}\\Omega^2 \\delta\\omega_1$ と符号が正（指数関数的増大）になる。これを「中間軸の定理（テニスラケット定理）」と呼ぶ"
     },
 
     // 6. 連続体・発展 (2問)
@@ -489,7 +489,7 @@ window.MECH_DATA = (function () {
       ],
       answer: 1,
       explanation:
-        "微小要素 $\\Delta x$ の鉛直運動方程式 $\\rho\\Delta x \\frac{\\partial^2 u}{\\partial t^2} \\approx T\\left(\\left.\\frac{\\partial u}{\\partial x}\\right|_{x+\\Delta x} - \\left.\\frac{\\partial u}{\\partial x}\\right|_x\\right) = T\\frac{\\partial^2 u}{\\partial x^2}\\Delta x$ より、$c^2 = T/\\rho \\Rightarrow c = \\sqrt{T/\\rho}$ が導かれます。"
+        "微小要素 $\\Delta x$ の鉛直運動方程式 $\\rho\\Delta x \\frac{\\partial^2 u}{\\partial t^2} \\approx T\\left(\\left.\\frac{\\partial u}{\\partial x}\\right|_{x+\\Delta x} - \\left.\\frac{\\partial u}{\\partial x}\\right|_x\\right) = T\\frac{\\partial^2 u}{\\partial x^2}\\Delta x$ より、$c^2 = T/\\rho \\Rightarrow c = \\sqrt{T/\\rho}$"
     },
     {
       id: 24,
@@ -504,14 +504,14 @@ window.MECH_DATA = (function () {
       ],
       answer: 1,
       explanation:
-        "連続の式 $Av = \\text{const}$ より管が細くなると流速 $v$ が増大します。ベルヌーイの定理は単位体積あたりの力学的エネルギー保存に対応するため、運動エネルギー密度（動圧）$\\frac{1}{2}\\rho v^2$ が増えた分だけ静圧 $p$ が低下します（ベンチュリ効果）。"
+        "連続の式 $Av = \\text{const}$ より管が細くなると流速 $v$ が増大する。ベルヌーイの定理は単位体積あたりの力学的エネルギー保存に対応するため、運動エネルギー密度（動圧）$\\frac{1}{2}\\rho v^2$ が増えた分だけ静圧 $p$ が低下する（ベンチュリ効果）"
     }
   ];
 
   const GLOSSARY_ITEMS = [
     // 運動学・基礎
     { term: "慣性系", en: "Inertial Frame", cat: "基礎・運動学", formula: "$\\vec{F} = \\vec{0} \\Rightarrow \\ddot{\\vec{r}} = \\vec{0}$", desc: "外力が働かない自由粒子が等速直線運動（または静止）を続ける特別な座標系。ニュートンの第1法則がその存在を宣言する。" },
-    { term: "極座標の加速度", en: "Polar Acceleration", cat: "基礎・運動学", formula: "$\\vec{a} = (\\ddot{r}-r\\dot{\\theta}^2)\\hat{e}_r + (r\\ddot{\\theta}+2\\dot{r}\\dot{\\theta})\\hat{e}_\\theta$", desc: "動径・方位角基底ベクトル自体が回転するために、向心加速度 $-r\\dot{\\theta}^2$ とコリオリ項 $2\\dot{r}\\dot{\\theta}$ が現れる。" },
+    { term: "極座標の加速度", en: "Polar Acceleration", cat: "基礎・運動学", formula: "$\\vec{a} = (\\ddot{r}-r\\dot{\\theta}^2)\\hat{e}_r + (r\\ddot{\\theta}+2\\dot{r}\\dot{\\theta})\\hat{e}_\\theta$", desc: "動径・方位角基底ベクトル自体が回転するため、向心加速度 $-r\\dot{\\theta}^2$ とコリオリ項 $2\\dot{r}\\dot{\\theta}$ が現れる" },
     { term: "フレネ＝セレの公式", en: "Frenet-Serret Frame", cat: "基礎・運動学", formula: "$\\vec{a} = \\dot{v}\\hat{t} + \\dfrac{v^2}{\\rho}\\hat{n}$", desc: "曲線軌道上の加速度を「速さの変化（接線加速度）」と「進行方向の曲がり（法線・向心加速度）」に直交分解する関係。" },
     { term: "終端速度", en: "Terminal Velocity", cat: "基礎・運動学", formula: "$v_\\infty = \\dfrac{mg}{b}$ (線形) / $\\sqrt{\\dfrac{mg}{c}}$ (二次)", desc: "重力などの駆動力と流体抵抗力が釣り合い、加速度がゼロになって到達する一定速度。" },
     { term: "ツィオルコフスキーの公式", en: "Tsiolkovsky Rocket Eq.", cat: "基礎・運動学", formula: "$\\Delta v = u_{\\text{ex}}\\ln\\!\\left(\\dfrac{m_0}{m}\\right)$", desc: "質量変化系の運動量保存から導かれるロケットの増速方程式。宇宙航行力学の出発点。" },
