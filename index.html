@@ -6,12 +6,12 @@
   <title>力学アトラス — 高校物理から大学の古典力学まで動かして学ぶ</title>
   <meta
     name="description"
-    content="高校物理から大学の古典力学まで、空気抵抗・ロケット方程式・2体問題・共鳴・ケプラー運動・コリオリ力・剛体の回転を、9つの物理シミュレーターと数式の導出、演習24問、用語辞典40語で学べる"
+    content="高校物理から大学の古典力学まで、空気抵抗・ロケット方程式・2体問題・共鳴・ケプラー運動・コリオリ力・剛体の回転を、30本の解説動画・9つの物理シミュレーター・数式導出・演習24問・用語辞典40語で学べる"
   />
   <meta property="og:title" content="力学アトラス — 高校物理から大学の古典力学まで動かして学ぶ" />
   <meta
     property="og:description"
-    content="高校物理から大学の古典力学まで、空気抵抗・ロケット方程式・2体問題・共鳴・ケプラー運動・コリオリ力・剛体の回転を、9つの物理シミュレーターと数式の導出、演習24問、用語辞典40語で学べる"
+    content="高校物理から大学の古典力学まで、空気抵抗・ロケット方程式・2体問題・共鳴・ケプラー運動・コリオリ力・剛体の回転を、30本の解説動画・9つの物理シミュレーター・数式導出・演習24問・用語辞典40語で学べる"
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pg-darksan.github.io/mechanics/" />
@@ -30,7 +30,7 @@
         "name": "力学アトラス",
         "url": "https://pg-darksan.github.io/mechanics/",
         "inLanguage": "ja",
-        "description": "高校物理から大学の古典力学まで、空気抵抗・ロケット方程式・2体問題・共鳴・ケプラー運動・コリオリ力・剛体の回転を、9つの物理シミュレーターと数式の導出、演習24問、用語辞典40語で学べる"
+        "description": "高校物理から大学の古典力学まで、空気抵抗・ロケット方程式・2体問題・共鳴・ケプラー運動・コリオリ力・剛体の回転を、30本の解説動画・9つの物理シミュレーター・数式導出・演習24問・用語辞典40語で学べる"
       },
       {
         "@context": "https://schema.org",
@@ -41,7 +41,7 @@
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Web",
         "isAccessibleForFree": true,
-        "description": "高校物理から大学の古典力学まで、空気抵抗・ロケット方程式・2体問題・共鳴・ケプラー運動・コリオリ力・剛体の回転を、9つの物理シミュレーターと数式の導出、演習24問、用語辞典40語で学べる"
+        "description": "高校物理から大学の古典力学まで、空気抵抗・ロケット方程式・2体問題・共鳴・ケプラー運動・コリオリ力・剛体の回転を、30本の解説動画・9つの物理シミュレーター・数式導出・演習24問・用語辞典40語で学べる"
       }
     ]
   </script>
@@ -150,17 +150,21 @@
             <p class="hero-kicker">CLASSICAL MECHANICS ATLAS · HIGH SCHOOL TO UNIVERSITY</p>
             <h1 class="hero-title">高校物理の直感から、大学力学の厳密な世界へ。</h1>
             <p class="hero-lead">
-              放物運動も惑星の公転も、バネの振動も宇宙ステーションでのコマの反転も、一つの運動方程式から演繹される。微分積分・ベクトル解析・剛体テンソルまで、9つのリアルタイム物理実験室と数式導出で学べる力学の総合ガイド
+              放物運動も惑星の公転も、バネの振動も宇宙ステーションでのコマの反転も、一つの運動方程式から演繹される。微分積分・ベクトル解析・剛体テンソルまで、30本の解説動画と9つのリアルタイム物理実験室・数式導出で学べる力学の総合ガイド
             </p>
             <div class="hero-cta-row">
               <a class="btn btn-primary" href="#kinematics">第1章から学ぶ ↓</a>
-              <a class="btn btn-secondary" href="#rigid-body">大学発展（剛体・3Dオイラー）</a>
+              <button type="button" class="btn btn-warm" data-open-theater="01-newtons-cannon">解説動画 30本を見る ▶</button>
               <a class="btn btn-secondary" href="#quiz">実力チェック24問</a>
             </div>
             <div class="hero-metrics">
               <div class="hero-metric">
                 <span class="hero-metric-num">10章</span>
                 <span class="hero-metric-label">高校基礎〜大学専門</span>
+              </div>
+              <div class="hero-metric">
+                <span class="hero-metric-num">30本</span>
+                <span class="hero-metric-label">HD解説動画</span>
               </div>
               <div class="hero-metric">
                 <span class="hero-metric-num">9種</span>
@@ -225,6 +229,9 @@
             </div>
           </div>
         </div>
+
+        <!-- Intro Featured Physics Video -->
+        <div class="chapter-videos is-hero-video" data-video-chapter="hero"></div>
       </div>
     </section>
 
@@ -429,6 +436,8 @@
             </div>
           </div>
         </div>
+        <!-- Chapter 1 Videos (3 videos) -->
+        <div class="chapter-videos" data-video-chapter="kinematics"></div>
       </div>
     </section>
 
@@ -550,6 +559,8 @@
             </div>
           </div>
         </div>
+        <!-- Chapter 2 Videos (6 videos) -->
+        <div class="chapter-videos" data-video-chapter="newton"></div>
       </div>
     </section>
 
@@ -673,6 +684,8 @@
             </div>
           </div>
         </div>
+        <!-- Chapter 3 Videos (3 videos) -->
+        <div class="chapter-videos" data-video-chapter="energy"></div>
       </div>
     </section>
 
@@ -798,6 +811,8 @@
             </div>
           </div>
         </div>
+        <!-- Chapter 4 Videos (2 videos) -->
+        <div class="chapter-videos" data-video-chapter="momentum"></div>
       </div>
     </section>
 
@@ -918,6 +933,8 @@
             </div>
           </div>
         </div>
+        <!-- Chapter 5 Videos (3 videos) -->
+        <div class="chapter-videos" data-video-chapter="oscillation"></div>
       </div>
     </section>
 
@@ -1035,6 +1052,8 @@
             </div>
           </div>
         </div>
+        <!-- Chapter 6 Videos (3 videos) -->
+        <div class="chapter-videos" data-video-chapter="central-force"></div>
       </div>
     </section>
 
@@ -1146,6 +1165,8 @@
             </div>
           </div>
         </div>
+        <!-- Chapter 7 Videos (2 videos) -->
+        <div class="chapter-videos" data-video-chapter="noninertial"></div>
       </div>
     </section>
 
@@ -1299,6 +1320,8 @@
             </div>
           </div>
         </div>
+        <!-- Chapter 8 Videos (3 videos) -->
+        <div class="chapter-videos" data-video-chapter="rigid-body"></div>
       </div>
     </section>
 
@@ -1358,6 +1381,9 @@
             </ul>
           </article>
         </div>
+
+        <!-- Chapter 9 Videos (4 videos) -->
+        <div class="chapter-videos" data-video-chapter="bridge"></div>
 
         <!-- Sister Sites Learning Progression -->
         <div class="bridge-links">
@@ -1489,7 +1515,7 @@
             </span>
           </a>
           <p class="footer-brand-desc">
-            高校物理の基礎から大学理工系の力学（極座標・微分方程式・保存力・質点系・振動共鳴・中心力・非慣性系・剛体慣性テンソルとオイラー方程式・連続体入門）までを、9つのRK4シミュレーションと数式で学べる無料Web教材
+            高校物理の基礎から大学理工系の力学（極座標・微分方程式・保存力・質点系・振動共鳴・中心力・非慣性系・剛体慣性テンソルとオイラー方程式・連続体入門）までを、30本の解説動画・9つのRK4シミュレーション・数式で学べる無料Web教材
           </p>
         </div>
 
@@ -1550,6 +1576,56 @@
         <button type="button" class="icon-btn" id="close-search-btn" aria-label="検索を閉じる">ESC</button>
       </div>
       <div class="search-modal-results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <!-- Video Theater Modal (All 30 HD Mechanics Videos) -->
+  <div class="theater-backdrop" id="theater-modal-backdrop" hidden>
+    <div class="theater-modal" role="dialog" aria-modal="true" aria-labelledby="theater-head-title">
+      <div class="theater-head">
+        <div class="theater-head-title">
+          <span class="sponsor-pr-badge" style="background:var(--primary-soft);color:var(--primary);">30 VIDEOS</span>
+          <h3 id="theater-head-title">力学解説動画シアター（01 / 30）</h3>
+        </div>
+        <button type="button" class="icon-btn" id="close-theater-btn" aria-label="動画シアターを閉じる">✕ 閉じる</button>
+      </div>
+      <div class="theater-body">
+        <div class="theater-stage">
+          <div class="theater-video-shell">
+            <video id="theater-video" controls playsinline preload="metadata"></video>
+          </div>
+          <div class="video-ended-bar" id="theater-ended-bar" style="border-radius:var(--radius-sm);" hidden>
+            <a class="video-ended-ad" href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">
+              <img src="./assets/hisator-logo.png" width="22" height="22" alt="HisatorNotebook" decoding="async" />
+              <span>HisatorNotebook — マップもノートも動画も 1 つに ↗</span>
+            </a>
+            <div class="video-ended-actions">
+              <button type="button" class="video-ended-btn" id="theater-replay-btn">もう一度</button>
+              <button type="button" class="video-ended-btn" id="theater-ended-next-btn">次の動画へ →</button>
+            </div>
+          </div>
+          <div class="theater-stage-info">
+            <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--warm);font-weight:700;margin-bottom:4px;" id="theater-counter">VIDEO 01 / 30</div>
+            <h4 id="theater-video-title">読み込み中...</h4>
+            <div class="video-card-formula" id="theater-video-formula" style="margin-bottom:8px;"></div>
+            <p id="theater-video-desc"></p>
+          </div>
+          <div class="theater-controls-bar">
+            <div class="lab-btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="theater-prev-btn">← 前の動画</button>
+              <button type="button" class="btn btn-primary btn-sm" id="theater-next-btn">次の動画 →</button>
+            </div>
+            <label class="theater-autonext">
+              <input type="checkbox" id="theater-autonext" />
+              <span>終了後に次の動画を自動再生</span>
+            </label>
+          </div>
+        </div>
+        <aside class="theater-playlist" aria-label="解説動画プレイリスト">
+          <div class="theater-filter-bar" id="theater-filter-bar"></div>
+          <div class="theater-list-scroll" id="theater-list"></div>
+        </aside>
+      </div>
     </div>
   </div>
 

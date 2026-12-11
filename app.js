@@ -449,6 +449,7 @@
 
     const sections = (window.MECH_DATA && window.MECH_DATA.SEARCH_SECTIONS) || [];
     const glossary = (window.MECH_DATA && window.MECH_DATA.GLOSSARY_ITEMS) || [];
+    const videos = (window.MECH_DATA && window.MECH_DATA.VIDEO_LESSONS) || [];
 
     function open() {
       backdrop.hidden = false;
@@ -466,6 +467,25 @@
       const matchedSec = sections.filter(
         (s) => !q || s.label.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.kind.toLowerCase().includes(q)
       );
+      const matchedVids = q
+        ? videos
+            .filter(
+              (v) =>
+                v.title.toLowerCase().includes(q) ||
+                v.desc.toLowerCase().includes(q) ||
+                v.chapterLabel.toLowerCase().includes(q) ||
+                v.slug.toLowerCase().includes(q) ||
+                "動画".includes(q)
+            )
+            .slice(0, 8)
+            .map((v) => ({
+              id: v.chapterId,
+              label: `動画 ${v.num}：${v.title}`,
+              kind: `解説動画 · ${v.chapterLabel}`,
+              desc: v.desc,
+              videoSlug: v.slug
+            }))
+        : [];
       const matchedGloss = q
         ? glossary
             .filter((g) => g.term.toLowerCase().includes(q) || g.en.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q))
@@ -479,7 +499,7 @@
             }))
         : [];
 
-      const combined = [...matchedSec.slice(0, 10), ...matchedGloss];
+      const combined = [...matchedVids, ...matchedSec.slice(0, 8), ...matchedGloss];
       if (!combined.length) {
         results.innerHTML = `<p style="padding:16px;color:var(--text-muted);font-size:0.88rem;">一致する項目がありません。</p>`;
         return;
@@ -488,7 +508,7 @@
       results.innerHTML = combined
         .map(
           (item) => `
-        <a class="search-result-item" href="#${escapeHtml(item.id)}" ${item.glossaryQuery ? `data-gq="${escapeHtml(item.glossaryQuery)}"` : ""}>
+        <a class="search-result-item" href="#${escapeHtml(item.id)}" ${item.glossaryQuery ? `data-gq="${escapeHtml(item.glossaryQuery)}"` : ""} ${item.videoSlug ? `data-vslug="${escapeHtml(item.videoSlug)}"` : ""}>
           <span class="search-result-meta">${escapeHtml(item.kind)}</span>
           <strong>${escapeHtml(item.label)}</strong>
           <span class="search-result-desc">${escapeHtml(item.desc)}</span>
@@ -497,7 +517,14 @@
         .join("");
 
       $$(".search-result-item", results).forEach((link) => {
-        link.addEventListener("click", () => {
+        link.addEventListener("click", (e) => {
+          const vs = link.dataset.vslug;
+          if (vs && typeof window.openMechVideoTheater === "function") {
+            e.preventDefault();
+            close();
+            window.openMechVideoTheater(vs);
+            return;
+          }
           const gq = link.dataset.gq;
           if (gq) {
             const gInput = $("#glossary-search-input");
@@ -533,6 +560,293 @@
   }
 
   /* ------------------------------------------------------------------------
+     8. Chapter Physics Videos (30 HD Videos) & Theater Playlist Modal
+     ------------------------------------------------------------------------ */
+  function initVideos() {
+    const lessons = (window.MECH_DATA && window.MECH_DATA.VIDEO_LESSONS) || [];
+    if (!lessons.length) return;
+
+    function pauseOtherVideos(exceptEl) {
+      $$("video").forEach((v) => {
+        if (v !== exceptEl && !v.paused) {
+          v.pause();
+        }
+      });
+    }
+
+    // --- A. Hydrate Inline Chapter Video Sections ---
+    const mounts = $$("[data-video-chapter]");
+    mounts.forEach((mount) => {
+      const chId = mount.dataset.videoChapter;
+      const list = lessons.filter((v) => v.chapterId === chId);
+      if (!list.length) return;
+
+      const isHero = chId === "hero";
+      const gridClass = list.length === 1 ? "video-grid cols-1" : list.length === 2 || list.length === 4 ? "video-grid cols-2" : "video-grid";
+
+      const headHtml = isHero
+        ? `
+          <div class="video-strip-head">
+            <div>
+              <span class="video-strip-eyebrow">FEATURED VIDEO · 解説動画 01 / 全 30 本</span>
+              <h2 class="video-strip-title">動画でつかむ力学の全体像（各章に全30本の解説動画を収録）</h2>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-open-theater="01-newtons-cannon">全30本シアターで連続再生 🎬</button>
+          </div>`
+        : `
+          <div class="video-strip-head">
+            <div>
+              <span class="video-strip-eyebrow">CHAPTER VIDEOS · 解説動画（${list.length}本）</span>
+              <h3 class="video-strip-title">この章のアニメーション解説動画</h3>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-open-theater="${escapeHtml(list[0].slug)}">大画面シアターで連続再生 ⤢</button>
+          </div>`;
+
+      const cardsHtml = list
+        .map((v) => {
+          const idx = lessons.findIndex((x) => x.slug === v.slug);
+          const nextLesson = lessons[(idx + 1) % lessons.length];
+          return `
+          <article class="video-card${isHero ? " is-hero-feature" : ""}" id="video-${escapeHtml(v.slug)}">
+            <div>
+              <div class="video-player-wrap">
+                <video
+                  preload="none"
+                  playsinline
+                  poster="./videos/posters/${escapeHtml(v.slug)}.jpg"
+                  src="./videos/${escapeHtml(v.slug)}.mp4"
+                  aria-label="${escapeHtml(v.title)}"
+                ></video>
+                <span class="video-num-badge">VIDEO ${escapeHtml(v.num)}</span>
+                <span class="video-dur-badge">${escapeHtml(v.duration)}</span>
+                <button type="button" class="video-play-cover" aria-label="動画 ${escapeHtml(v.num)} を再生：${escapeHtml(v.title)}">
+                  <span class="video-play-circle" aria-hidden="true">▶</span>
+                </button>
+              </div>
+              <div class="video-ended-bar" hidden>
+                <a class="video-ended-ad" href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">
+                  <img src="./assets/hisator-logo.png" width="22" height="22" alt="HisatorNotebook" decoding="async" />
+                  <span>HisatorNotebook 公式サイト ↗</span>
+                </a>
+                <div class="video-ended-actions">
+                  <button type="button" class="video-ended-btn" data-v-replay>もう一度</button>
+                  <button type="button" class="video-ended-btn" data-open-theater="${escapeHtml(nextLesson.slug)}">次へ →</button>
+                </div>
+              </div>
+            </div>
+            <div class="video-card-body">
+              <div class="video-card-meta">
+                <span class="mono">VIDEO ${escapeHtml(v.num)} / 30</span>
+                <span>${escapeHtml(v.chapterLabel)}</span>
+              </div>
+              <h4 class="video-card-title">${escapeHtml(v.title)}</h4>
+              <div class="video-card-formula">${v.formula}</div>
+              <p class="video-card-desc">${v.desc}</p>
+              <div class="video-card-foot">
+                <span style="font-size:0.74rem;color:var(--text-muted);">720p HD · 末尾PR付き</span>
+                <button type="button" class="video-theater-trigger" data-open-theater="${escapeHtml(v.slug)}">シアター再生 ⤢</button>
+              </div>
+            </div>
+          </article>`;
+        })
+        .join("");
+
+      mount.innerHTML = `${headHtml}<div class="${gridClass}">${cardsHtml}</div>`;
+      renderMath(mount);
+
+      // Bind inline video playback & ended-bar state
+      $$(".video-card", mount).forEach((card) => {
+        const wrap = $(".video-player-wrap", card);
+        const video = $("video", card);
+        const cover = $(".video-play-cover", card);
+        const endedBar = $(".video-ended-bar", card);
+        const replayBtn = $("[data-v-replay]", card);
+        if (!video || !wrap) return;
+
+        if (cover) {
+          cover.addEventListener("click", () => {
+            video.controls = true;
+            wrap.classList.add("is-playing");
+            if (endedBar) endedBar.hidden = true;
+            pauseOtherVideos(video);
+            video.play().catch(() => {});
+          });
+        }
+        video.addEventListener("play", () => {
+          video.controls = true;
+          wrap.classList.add("is-playing");
+          if (endedBar) endedBar.hidden = true;
+          pauseOtherVideos(video);
+        });
+        video.addEventListener("ended", () => {
+          if (endedBar) endedBar.hidden = false;
+        });
+        if (replayBtn) {
+          replayBtn.addEventListener("click", () => {
+            if (endedBar) endedBar.hidden = true;
+            video.currentTime = 0;
+            pauseOtherVideos(video);
+            video.play().catch(() => {});
+          });
+        }
+      });
+    });
+
+    // --- B. Theater Playlist Modal (All 30 Videos) ---
+    const backdrop = $("#theater-modal-backdrop");
+    const tVideo = $("#theater-video");
+    const tHeadTitle = $("#theater-head-title");
+    const tTitle = $("#theater-video-title");
+    const tFormula = $("#theater-video-formula");
+    const tDesc = $("#theater-video-desc");
+    const tCounter = $("#theater-counter");
+    const tEndedBar = $("#theater-ended-bar");
+    const tFilterBar = $("#theater-filter-bar");
+    const tList = $("#theater-list");
+    const tPrev = $("#theater-prev-btn");
+    const tNext = $("#theater-next-btn");
+    const tAutoNext = $("#theater-autonext");
+    const tClose = $("#close-theater-btn");
+    const tReplay = $("#theater-replay-btn");
+    const tEndedNext = $("#theater-ended-next-btn");
+
+    if (!backdrop || !tVideo || !tList) return;
+
+    const chapterTabs = ["すべて", ...Array.from(new Set(lessons.map((v) => v.chapterLabel)))];
+    let activeFilter = "すべて";
+    let currentIdx = 0;
+
+    function renderFilterBar() {
+      if (!tFilterBar) return;
+      tFilterBar.innerHTML = chapterTabs
+        .map(
+          (ch) =>
+            `<button type="button" class="theater-filter-btn${ch === activeFilter ? " is-active" : ""}" data-tfilter="${escapeHtml(ch)}">${escapeHtml(ch)}</button>`
+        )
+        .join("");
+      $$("[data-tfilter]", tFilterBar).forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.dataset.tfilter;
+          renderFilterBar();
+          renderPlaylist();
+        });
+      });
+    }
+
+    function renderPlaylist() {
+      const filtered = activeFilter === "すべて" ? lessons : lessons.filter((v) => v.chapterLabel === activeFilter);
+      tList.innerHTML = filtered
+        .map((v) => {
+          const isCur = lessons[currentIdx] && lessons[currentIdx].slug === v.slug;
+          return `
+            <button type="button" class="theater-item${isCur ? " is-active" : ""}" data-tslug="${escapeHtml(v.slug)}">
+              <img src="./videos/posters/${escapeHtml(v.slug)}.jpg" alt="" loading="lazy" decoding="async" />
+              <div>
+                <span class="theater-item-meta">VIDEO ${escapeHtml(v.num)} · ${escapeHtml(v.chapterLabel)}</span>
+                <span class="theater-item-title">${escapeHtml(v.title)}</span>
+              </div>
+            </button>`;
+        })
+        .join("");
+
+      $$("[data-tslug]", tList).forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = lessons.findIndex((x) => x.slug === btn.dataset.tslug);
+          if (idx >= 0) loadVideo(idx, true);
+        });
+      });
+    }
+
+    function loadVideo(idx, autoplay) {
+      currentIdx = (idx + lessons.length) % lessons.length;
+      const v = lessons[currentIdx];
+      if (!v) return;
+      pauseOtherVideos(tVideo);
+      if (tEndedBar) tEndedBar.hidden = true;
+      tVideo.poster = `./videos/posters/${v.slug}.jpg`;
+      tVideo.src = `./videos/${v.slug}.mp4`;
+      tVideo.load();
+      if (autoplay) {
+        tVideo.play().catch(() => {});
+      }
+      if (tHeadTitle) tHeadTitle.textContent = `力学解説動画シアター（${v.num} / ${lessons.length}）`;
+      if (tCounter) tCounter.textContent = `VIDEO ${v.num} / ${lessons.length} · ${v.chapterLabel}`;
+      if (tTitle) tTitle.textContent = v.title;
+      if (tFormula) {
+        tFormula.innerHTML = v.formula;
+        renderMath(tFormula);
+      }
+      if (tDesc) {
+        tDesc.innerHTML = v.desc;
+        renderMath(tDesc);
+      }
+      renderPlaylist();
+      const activeItem = $(".theater-item.is-active", tList);
+      if (activeItem) activeItem.scrollIntoView({ block: "nearest" });
+    }
+
+    function openTheater(slug) {
+      const idx = slug ? lessons.findIndex((x) => x.slug === slug) : 0;
+      activeFilter = "すべて";
+      renderFilterBar();
+      backdrop.hidden = false;
+      document.body.style.overflow = "hidden";
+      loadVideo(idx >= 0 ? idx : 0, true);
+    }
+
+    function closeTheater() {
+      tVideo.pause();
+      backdrop.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    window.openMechVideoTheater = openTheater;
+
+    // Delegate all [data-open-theater] triggers across the page
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-open-theater]");
+      if (!btn) return;
+      openTheater(btn.dataset.openTheater || lessons[0].slug);
+    });
+
+    if (tClose) tClose.addEventListener("click", closeTheater);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeTheater();
+    });
+    if (tPrev) tPrev.addEventListener("click", () => loadVideo(currentIdx - 1, true));
+    if (tNext) tNext.addEventListener("click", () => loadVideo(currentIdx + 1, true));
+    if (tReplay) {
+      tReplay.addEventListener("click", () => {
+        if (tEndedBar) tEndedBar.hidden = true;
+        tVideo.currentTime = 0;
+        tVideo.play().catch(() => {});
+      });
+    }
+    if (tEndedNext) tEndedNext.addEventListener("click", () => loadVideo(currentIdx + 1, true));
+
+    tVideo.addEventListener("play", () => {
+      if (tEndedBar) tEndedBar.hidden = true;
+      pauseOtherVideos(tVideo);
+    });
+    tVideo.addEventListener("ended", () => {
+      if (tAutoNext && tAutoNext.checked) {
+        window.setTimeout(() => {
+          if (!backdrop.hidden && tVideo.ended) loadVideo(currentIdx + 1, true);
+        }, 650);
+      } else if (tEndedBar) {
+        tEndedBar.hidden = false;
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (backdrop.hidden) return;
+      if (e.key === "Escape") closeTheater();
+      else if (e.key === "ArrowRight") loadVideo(currentIdx + 1, true);
+      else if (e.key === "ArrowLeft") loadVideo(currentIdx - 1, true);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
@@ -543,6 +857,7 @@
     initQuiz();
     initGlossary();
     initGlobalSearch();
+    initVideos();
 
     if (window.MECH_SIMS && typeof window.MECH_SIMS.initAll === "function") {
       window.MECH_SIMS.initAll();
