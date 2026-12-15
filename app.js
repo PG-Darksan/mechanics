@@ -839,11 +839,16 @@
     });
 
     window.addEventListener("keydown", (e) => {
-      if (backdrop.hidden) return;
-      if (e.key === "Escape") closeTheater();
-      else if (e.key === "ArrowRight") loadVideo(currentIdx + 1, true);
+      if (backdrop.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+      // 検索モーダルが手前にある間はそちらに任せる (Esc で検索だけ閉じる)
+      const sm = document.getElementById("search-modal-backdrop");
+      if (sm && !sm.hidden) return;
+      if (e.key === "Escape") { closeTheater(); return; }
+      // 入力欄や動画にフォーカスがある時は矢印キーを横取りしない (動画のシークを優先)
+      if (e.target.closest && e.target.closest("input,textarea,select,video")) return;
+      if (e.key === "ArrowRight") loadVideo(currentIdx + 1, true);
       else if (e.key === "ArrowLeft") loadVideo(currentIdx - 1, true);
-    });
+    }, true); // capture: 検索モーダル側の Esc 処理より先に「検索が開いているか」を見る
   }
 
   /* ------------------------------------------------------------------------

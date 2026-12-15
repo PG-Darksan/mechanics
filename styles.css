@@ -2215,7 +2215,8 @@ input[type="range"]::-moz-range-thumb {
   inset: 0;
   background: rgba(8, 13, 22, 0.78);
   backdrop-filter: blur(6px);
-  z-index: 220;
+  /* 検索モーダル (.modal-backdrop: 200) より下に置き、シアターから検索を開けるようにする */
+  z-index: 190;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2280,6 +2281,7 @@ input[type="range"]::-moz-range-thumb {
 .theater-video-shell {
   width: 100%;
   aspect-ratio: 16 / 9;
+  flex-shrink: 0;
   border-radius: var(--radius-md);
   overflow: hidden;
   background: #0b111b;
@@ -2423,6 +2425,9 @@ input[type="range"]::-moz-range-thumb {
   .theater-body {
     grid-template-columns: 1fr;
     overflow-y: auto;
+  }
+  .theater-stage {
+    overflow: visible;
   }
   .theater-playlist {
     border-left: none;
