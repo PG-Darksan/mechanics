@@ -347,7 +347,7 @@ window.MECH_SIMS = (function () {
       if (impacted) {
         ctx.fillStyle = pal.muted;
         ctx.font = "600 11px 'Noto Sans JP', sans-serif";
-        ctx.fillText("地表に着弾 — 「再発射」または初速を上げると周回します", 14, h - 14);
+        ctx.fillText("地表に着弾 — 「再発射」または初速を上げると周回する", 14, h - 14);
       }
     });
   }
