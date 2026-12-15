@@ -2,7 +2,7 @@
 
 高校物理の基礎から大学理工系の専門力学（古典力学）までを、**30本のHD解説動画（全本末尾にHisatorNotebook PRエンドカード付き）**・**9つのリアルタイム RK4 物理シミュレーター**・**厳密な KaTeX 数式導出**・**厳選演習クイズ24問**・**力学用語公式辞典40語**で体系的に学べる無料Web学習サイトです。
 
-- **公開URL（GitHub Pages）**: https://pg-darksan.github.io/mechanics/
+- **公開URL（GitHub Pages）**: https://mechanics.hisator-notebook.com/
 - **スポンサーリンク**: [HisatorNotebook](https://hisator-notebook.com/)（各動画末尾エンドカード＆ページ末尾PR枠掲載）
 - **来客数カウンター**: Abacus Counter API によるリアルタイム累計来客数・本日の来客数（JST）・ブラウザ訪問回数パネルを搭載
 
