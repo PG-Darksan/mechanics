@@ -240,12 +240,12 @@
         const pct = Math.round((score / Math.max(1, pool.length)) * 100);
         const rank =
           pct >= 90
-            ? "大学力学マスター級（院試・専門科目レベル！）"
+            ? "大学力学マスター級（院試・専門科目レベル）"
             : pct >= 70
               ? "優秀な理工系水準（基礎〜応用が定着）"
               : pct >= 50
-                ? "理解が進行中・あと一歩で完全定着！"
-                : "シミュレーターを動かしながら復習してみよう";
+                ? "あと一歩で定着"
+                : "シミュレーターを動かして復習しよう";
 
         stage.innerHTML = `
           <div style="text-align:center; padding: 14px 0;">
@@ -297,7 +297,7 @@
         </div>
         <div class="quiz-explanation" id="quiz-exp" hidden></div>
         <div class="quiz-actions">
-          <span style="font-size:0.82rem; color:var(--text-muted);" id="quiz-hint">選択肢をクリックして回答してください</span>
+          <span style="font-size:0.82rem; color:var(--text-muted);" id="quiz-hint">選択肢をクリックして回答</span>
           <button type="button" class="btn btn-primary btn-sm" id="quiz-next-btn" hidden>
             ${idx + 1 < pool.length ? "次の問題へ →" : "結果を見る →"}
           </button>
@@ -329,7 +329,7 @@
             renderMath(expEl);
           }
           const hintEl = $("#quiz-hint", stage);
-          if (hintEl) hintEl.textContent = isCorrect ? "解説を確認して次へ進みましょう" : "導出のポイントを押さえておきましょう";
+          if (hintEl) hintEl.textContent = isCorrect ? "解説を確認して次へ" : "導出のポイントを確認しよう";
           const nextBtn = $("#quiz-next-btn", stage);
           if (nextBtn) nextBtn.hidden = false;
           if (counter) counter.textContent = `第 ${idx + 1} 問 / 全 ${pool.length} 問（現在 ${score} 正解）`;
@@ -402,7 +402,7 @@
       if (countLabel) countLabel.textContent = `${filtered.length} 語を表示中（全 ${items.length} 語）`;
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<p style="color:var(--text-muted); grid-column:1/-1;">該当する用語が見つかりませんでした。検索語を変えてお試しください。</p>`;
+        grid.innerHTML = `<p style="color:var(--text-muted); grid-column:1/-1;">該当する用語なし。検索語を変えてみよう。</p>`;
         return;
       }
 
@@ -481,7 +481,7 @@
 
       const combined = [...matchedSec.slice(0, 10), ...matchedGloss];
       if (!combined.length) {
-        results.innerHTML = `<p style="padding:16px;color:var(--text-muted);font-size:0.88rem;">一致する項目がありません。</p>`;
+        results.innerHTML = `<p style="padding:16px;color:var(--text-muted);font-size:0.88rem;">一致する項目なし</p>`;
         return;
       }
 

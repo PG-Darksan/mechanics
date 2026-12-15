@@ -150,7 +150,7 @@
             <p class="hero-kicker">CLASSICAL MECHANICS ATLAS · HIGH SCHOOL TO UNIVERSITY</p>
             <h1 class="hero-title">高校物理の直感から、大学力学の厳密な世界へ。</h1>
             <p class="hero-lead">
-              放物運動も惑星の公転も、バネの振動も宇宙ステーションでのコマの反転も、一つの運動方程式から演繹される。微分積分・ベクトル解析・剛体テンソルまで、9つのリアルタイム物理実験室と数式導出で学べる力学の総合ガイド
+              放物運動も惑星の公転も、バネの振動も宇宙ステーションでのコマの反転も、一つの運動方程式から導かれる。微分積分・ベクトル解析・剛体テンソルまで、9つの物理シミュレーターと数式導出で学ぶ。
             </p>
             <div class="hero-cta-row">
               <a class="btn btn-primary" href="#kinematics">第1章から学ぶ ↓</a>
@@ -182,7 +182,7 @@
             <div class="hero-lab-head">
               <div>
                 <h2 class="hero-lab-title">ニュートンの大砲（思考実験シミュレーター）</h2>
-                <p class="hero-lab-sub">初速を変えるだけで、高校の放物落下と大学の宇宙軌道がつながる</p>
+                <p class="hero-lab-sub">初速を変えると、高校の放物落下と大学の宇宙軌道がつながる</p>
               </div>
               <span class="hero-status-pill" id="hero-status-pill">第一宇宙速度・円軌道</span>
             </div>
@@ -235,7 +235,7 @@
       <div class="container">
         <div class="roadmap-head">
           <h2>力学の全体マップ（全10章）</h2>
-          <p>クリックで各章へジャンプ — 基礎から大学専門科目まで一気通貫</p>
+          <p>クリックで各章へジャンプ — 基礎から大学専門科目まで</p>
         </div>
         <div class="roadmap-grid">
           <a class="roadmap-card" href="#kinematics">
@@ -304,7 +304,7 @@
           </div>
           <h2 class="chapter-title">運動学と座標系 — ベクトル微積分と極座標の加速度</h2>
           <p class="chapter-intro">
-            大学力学の第一歩は、高校で暗記した等加速度公式を「時間による微分と積分」として統一し、さらに円の回転や惑星運動を扱うための<strong>平面極座標 $(r, \theta)$</strong>と<strong>接線・法線座標（フレネ＝セレ枠）</strong>を自在に使いこなすことです。
+            高校の等加速度公式を時間の微分・積分で統一し、円運動や惑星運動に使う<strong>平面極座標 $(r, \theta)$</strong>と<strong>接線・法線座標（フレネ＝セレ枠）</strong>を身につける。
           </p>
         </div>
 
@@ -312,7 +312,7 @@
           <article class="card">
             <h3>1.1 位置・速度・加速度の厳密定義</h3>
             <p>
-              3次元空間での質点の位置を時刻 $t$ のベクトル関数 $\vec{r}(t) = (x(t), y(t), z(t))$ で表すと、速度と加速度はそれぞれ1階・2階の時間微分として定義されます（物理学では時間微分をドット $\dot{\vec{r}}, \ddot{\vec{r}}$ で略記します）。
+              時刻 $t$ における質点の位置ベクトル $\vec{r}(t) = (x(t), y(t), z(t))$ に対し、速度と加速度はその1階・2階の時間微分（ドット $\dot{\vec{r}}, \ddot{\vec{r}}$ で略記）。
             </p>
             <div class="formula-box">
               <span class="formula-label">微分定義と積分の逆関係</span>
@@ -320,11 +320,11 @@
               $$\vec{r}(t) = \vec{r}_0 + \int_0^t \vec{v}(t')\,dt'$$
             </div>
             <p>
-              高校の公式 $x = x_0 + v_0 t + \frac{1}{2}at^2$ は、加速度 $\vec{a}$ が定数のときに上式を2回積分した特殊ケースにすぎません。
+              高校の公式 $x = x_0 + v_0 t + \frac{1}{2}at^2$ は、$\vec{a}$ 一定のとき上式を2回積分した特殊ケースにすぎない。
             </p>
             <h4>曲率とフレネ＝セレの分解（自然座標）</h4>
             <p>
-              軌道に沿った接線単位ベクトル $\hat{t} = \vec{v}/v$ と曲率中心向きの主法線単位ベクトル $\hat{n}$ を用いると、加速度は「速さの変化」と「進路の曲がり」に綺麗に直交分解されます。
+              接線単位ベクトル $\hat{t} = \vec{v}/v$ と曲率中心向きの主法線単位ベクトル $\hat{n}$ で、加速度を「速さの変化」と「進路の曲がり」に直交分解する。
             </p>
             <div class="formula-box is-teal">
               <span class="formula-label">接線加速度と法線（向心）加速度</span>
@@ -335,7 +335,7 @@
           <article class="card">
             <h3>1.2 平面極座標 $(r, \theta)$ の速度・加速度</h3>
             <p>
-              大学1年生が最初につまずく関門が極座標の微分。直交基底 $(\hat{e}_x, \hat{e}_y)$ は空間に固定されているが、極座標の単位ベクトル $\hat{e}_r(\theta) = (\cos\theta, \sin\theta)$ と $\hat{e}_\theta(\theta) = (-\sin\theta, \cos\theta)$ は<strong>質点の移動とともに回転する</strong>ため、時間微分がゼロにならない。
+              直交基底 $(\hat{e}_x, \hat{e}_y)$ は空間に固定されているが、極座標の単位ベクトル $\hat{e}_r(\theta) = (\cos\theta, \sin\theta)$ と $\hat{e}_\theta(\theta) = (-\sin\theta, \cos\theta)$ は<strong>質点とともに回転する</strong>ため、時間微分がゼロにならない。
             </p>
             <div class="formula-box is-warm">
               <span class="formula-label">極座標の基底微分・速度・加速度</span>
@@ -351,7 +351,7 @@
                 $$\vec{v} = \frac{d}{dt}(r\hat{e}_r) = \dot{r}\hat{e}_r + r\dot{\hat{e}}_r = \dot{r}\hat{e}_r + r\dot{\theta}\hat{e}_\theta$$
                 <p>② さらに時間微分し、$\dot{\hat{e}}_r = \dot{\theta}\hat{e}_\theta$、$\dot{\hat{e}}_\theta = -\dot{\theta}\hat{e}_r$ を代入：</p>
                 $$\vec{a} = \ddot{r}\hat{e}_r + \dot{r}\dot{\theta}\hat{e}_\theta + \dot{r}\dot{\theta}\hat{e}_\theta + r\ddot{\theta}\hat{e}_\theta + r\dot{\theta}(-\dot{\theta}\hat{e}_r)$$
-                <p>③ $\hat{e}_r, \hat{e}_\theta$ でまとめると、向心加速度 $-r\dot{\theta}^2$ と係数2のコリオリ項 $2\dot{r}\dot{\theta}$ が自然に現れます。なお方位角成分は $a_\theta = \frac{1}{r}\frac{d}{dt}(r^2\dot{\theta})$ とも書け、中心力場（$a_\theta = 0$）での面積速度一定に直結します！</p>
+                <p>③ $\hat{e}_r, \hat{e}_\theta$ でまとめると、向心加速度 $-r\dot{\theta}^2$ と係数2のコリオリ項 $2\dot{r}\dot{\theta}$ が現れる。方位角成分は $a_\theta = \frac{1}{r}\frac{d}{dt}(r^2\dot{\theta})$ とも書け、中心力場（$a_\theta = 0$）での面積速度一定に直結する。</p>
               </div>
             </details>
           </article>
@@ -363,7 +363,7 @@
             <div>
               <span class="lab-badge">INTERACTIVE LAB 01 · KINEMATICS</span>
               <h3 class="lab-title">座標系ベクトル分解ラボ（直交 vs 極座標 vs 接線・法線）</h3>
-              <p class="lab-desc">同じ物理運動（緑：速度 $\vec{v}$、橙：加速度 $\vec{a}$）を、3種類の基底ベクトルでリアルタイムに分解して比較できます。</p>
+              <p class="lab-desc">同じ運動（緑：速度 $\vec{v}$、橙：加速度 $\vec{a}$）を3種類の基底で分解して比べる。</p>
             </div>
             <div class="preset-row">
               <button type="button" class="preset-btn is-active" data-coord-basis="polar">極座標 $(\hat{e}_r, \hat{e}_\theta)$</button>
@@ -444,7 +444,7 @@
           </div>
           <h2 class="chapter-title">ニュートンの運動三法則と微分方程式としての力学</h2>
           <p class="chapter-intro">
-            ニュートンの運動方程式 $\vec{F} = \frac{d\vec{p}}{dt}$ は掛け算の公式ではなく、<strong>「力から未来の軌道すべてを決定する2階常微分方程式」</strong>。空気抵抗・摩擦・ロケットなど、大学力学の代表的な運動方程式を解く。
+            運動方程式 $\vec{F} = \frac{d\vec{p}}{dt}$ は掛け算の公式ではなく、<strong>「力から未来の軌道を決める2階常微分方程式」</strong>。空気抵抗・摩擦・ロケットを例に解く。
           </p>
         </div>
 
@@ -452,7 +452,7 @@
           <article class="card">
             <h3>第1法則：慣性の法則</h3>
             <p>
-              「合力がゼロの質点は等速直線運動（静止を含む）を続ける」——これは第2法則の単なる特殊例ではなく、<strong>運動方程式が成立する特別な基準枠（慣性系）の存在宣言</strong>です。
+              「合力ゼロの質点は等速直線運動（静止を含む）を続ける」。第2法則の特殊例ではなく、<strong>運動方程式が成り立つ基準枠（慣性系）の存在宣言</strong>。
             </p>
             <div class="formula-box">
               $$\vec{F} = \vec{0} \;\Longrightarrow\; \vec{v} = \text{const.}$$
@@ -462,7 +462,7 @@
           <article class="card">
             <h3>第2法則：運動の法則</h3>
             <p>
-              運動量 $\vec{p} = m\vec{v}$ の時間変化率は合力 $\vec{F}$ に等しい。質量一定なら $m\vec{a} = \vec{F}$ ですが、ロケットや相対論まで見据えると運動量形式がより根源的です。
+              運動量 $\vec{p} = m\vec{v}$ の時間変化率は合力 $\vec{F}$ に等しい。質量一定なら $m\vec{a} = \vec{F}$ だが、ロケットや相対論では運動量形式のほうが根源的。
             </p>
             <div class="formula-box is-warm">
               $$\frac{d\vec{p}}{dt} = \vec{F}$$
@@ -473,7 +473,7 @@
           <article class="card">
             <h3>第3法則：作用・反作用</h3>
             <p>
-              2物体が互いに及ぼし合う力は大きさが等しく向きが逆（$\vec{F}_{12} = -\vec{F}_{21}$）。この対称性が、第4章で学ぶ<strong>孤立系の全運動量保存則</strong>を保証します。
+              2物体が及ぼし合う力は大きさが等しく向きが逆（$\vec{F}_{12} = -\vec{F}_{21}$）。この対称性が第4章の<strong>孤立系の全運動量保存則</strong>を保証する。
             </p>
             <div class="formula-box is-teal">
               $$\vec{F}_{12} = -\vec{F}_{21}$$
@@ -494,7 +494,7 @@
             <div>
               <span class="lab-badge">INTERACTIVE LAB 02 · ORDINARY DIFFERENTIAL EQUATIONS</span>
               <h3 class="lab-title">空気抵抗つき斜方投射ラボ（真空放物線 vs 線形・二次抵抗）</h3>
-              <p class="lab-desc">方程式 $\ddot{\vec{r}} = \vec{g} - k_1\vec{v} - k_2|\vec{v}|\vec{v}$ をRK4で数値積分。空気抵抗があると最適発射角が $45^\circ$ より低くなることも確認できます。</p>
+              <p class="lab-desc">$\ddot{\vec{r}} = \vec{g} - k_1\vec{v} - k_2|\vec{v}|\vec{v}$ をRK4で数値積分。空気抵抗があると最適発射角は $45^\circ$ より低くなる。</p>
             </div>
             <button type="button" class="btn btn-primary btn-sm" id="proj-fire">再発射 ▶</button>
           </div>
@@ -565,7 +565,7 @@
           </div>
           <h2 class="chapter-title">仕事・エネルギー・保存力とポテンシャル曲線</h2>
           <p class="chapter-intro">
-            運動方程式の両辺に速度 $\vec{v}$ の内積をとって時間積分すると、ベクトル方程式が1本のスカラー方程式（エネルギーの法則）に圧縮される。保存力のベクトル解析的条件と、ポテンシャル曲線だけで運動の定性的性質を読み解く技術を扱う。
+            運動方程式と速度 $\vec{v}$ の内積を時間積分すると、1本のスカラー方程式（エネルギーの法則）になる。保存力の条件と、ポテンシャル曲線による運動の定性的な読み方を扱う。
           </p>
         </div>
 
@@ -573,27 +573,27 @@
           <article class="card">
             <h3>3.1 仕事・エネルギー定理と保存力の4条件</h3>
             <p>
-              経路 $C$ に沿って力 $\vec{F}$ が質点にする仕事は線積分で定義され、力の性質に関わらず常に運動エネルギー $K = \frac{1}{2}mv^2$ の増分に等しくなります。
+              力 $\vec{F}$ の仕事は経路 $C$ に沿う線積分で定義され、力の種類によらず運動エネルギー $K = \frac{1}{2}mv^2$ の増分に等しい。
             </p>
             <div class="formula-box">
               <span class="formula-label">仕事・エネルギー定理（一般）</span>
               $$W_{A\to B} = \int_A^B \vec{F}\cdot d\vec{r} = \frac{1}{2}m v_B^2 - \frac{1}{2}m v_A^2 = \Delta K$$
             </div>
             <h4>保存力（Conservative Force）の同値な4条件</h4>
-            <p>単連結領域において、位置のみに依存する力場 $\vec{F}(\vec{r})$ に対する次の4条件は完全に同値です：</p>
+            <p>単連結領域で位置のみに依存する力場 $\vec{F}(\vec{r})$ では、次の4条件が同値：</p>
             <ol>
-              <li>仕事 $\int_A^B \vec{F}\cdot d\vec{r}$ が途中経路によらず始点と終点のみで決まる。</li>
+              <li>仕事 $\int_A^B \vec{F}\cdot d\vec{r}$ が経路によらず始点と終点だけで決まる。</li>
               <li>任意の閉曲線に沿う周回積分がゼロ：$\displaystyle\oint_C \vec{F}\cdot d\vec{r} = 0$。</li>
               <li>スカラーポテンシャル $U(\vec{r})$ が存在し、勾配で書ける：$\vec{F} = -\nabla U$。</li>
               <li>力の回転（ローテーション）が恒等的にゼロ：$\nabla \times \vec{F} = \vec{0}$。</li>
             </ol>
-            <p>保存力のみが仕事をするとき、力学的エネルギー $E = K + U(\vec{r})$ が厳密に保存します。</p>
+            <p>保存力だけが仕事をするとき、力学的エネルギー $E = K + U(\vec{r})$ は保存する。</p>
           </article>
 
           <article class="card">
             <h3>3.2 ポテンシャル曲線 $U(x)$ と1次元求積法</h3>
             <p>
-              1次元保存系では $E = \frac{1}{2}m\dot{x}^2 + U(x)$ を解くことで、運動方程式を直接解かずに軌道と周期を求められます（求積法）。
+              1次元保存系では $E = \frac{1}{2}m\dot{x}^2 + U(x)$ から、運動方程式を解かずに軌道と周期が求まる（求積法）。
             </p>
             <div class="formula-box is-warm">
               <span class="formula-label">1次元求積法と微小振動の固有角振動数</span>
@@ -601,12 +601,12 @@
               $$U(x) \approx U(x_0) + \frac{1}{2}U''(x_0)(x-x_0)^2 \;\Longrightarrow\; \omega = \sqrt{\frac{U''(x_0)}{m}}$$
             </div>
             <ul>
-              <li><strong>運動可能領域</strong>：$K = E - U(x) \ge 0$ すなわち $U(x) \le E$ の領域に制限される。</li>
-              <li><strong>転回点（Turning Points）</strong>：$E = U(x)$ となる点で速度が 0 になり折り返す。</li>
-              <li><strong>平衡点の安定性</strong>：力 $F = -U'(x_0) = 0$ のうち、$U''(x_0) > 0$（谷底）は安定平衡、$U''(x_0) < 0$（山頂）は不安定平衡。</li>
+              <li><strong>運動可能領域</strong>：$K = E - U(x) \ge 0$、すなわち $U(x) \le E$ の領域。</li>
+              <li><strong>転回点（Turning Points）</strong>：$E = U(x)$ で速度が 0 になり折り返す。</li>
+              <li><strong>平衡点の安定性</strong>：$F = -U'(x_0) = 0$ の点のうち、$U''(x_0) > 0$（谷底）は安定平衡、$U''(x_0) < 0$（山頂）は不安定平衡。</li>
             </ul>
             <div class="insight-box">
-              <strong>なぜ物理で単振動が至る所に現れるのか？</strong> どんな複雑な分子間力や星間ポテンシャルでも、安定平衡点の極小付近をテイラー展開すれば2次関数（フックの法則）で近似できるからです。
+              <strong>なぜ単振動は至る所に現れるのか？</strong> 分子間力でも星間ポテンシャルでも、安定平衡点（極小）付近はテイラー展開で2次関数（フックの法則）に近似できるから。
             </div>
           </article>
         </div>
@@ -617,7 +617,7 @@
             <div>
               <span class="lab-badge">INTERACTIVE LAB 03 · POTENTIAL &amp; PHASE SPACE</span>
               <h3 class="lab-title">ポテンシャル井戸 ＆ 位相空間 $(x, p)$ ビジュアライザー</h3>
-              <p class="lab-desc">全エネルギー $E$ を上下に動かすと、運動可能領域・転回点・位相空間軌道のトポロジー（局在振動 vs 障壁越え／振り子の往復 vs 回転）が劇的に変化します。</p>
+              <p class="lab-desc">全エネルギー $E$ を動かすと、運動可能領域・転回点・位相空間軌道のトポロジー（局在振動 vs 障壁越え／振り子の往復 vs 回転）が変わる。</p>
             </div>
             <div class="preset-row">
               <button type="button" class="preset-btn is-active" data-pot-type="doublewell">二重井戸 $x^4-2x^2$</button>
@@ -688,7 +688,7 @@
           </div>
           <h2 class="chapter-title">運動量保存・衝突・質点系と2体問題の還元</h2>
           <p class="chapter-intro">
-            複数の質点が相互作用する系でも、運動を「重心（質量中心）の並進運動」と「重心から見た相対運動」の2つに厳密分離すると見通しがよくなる。
+            多質点系も、「重心（質量中心）の並進運動」と「重心から見た相対運動」に分けると見通しがよくなる。
           </p>
         </div>
 
@@ -696,14 +696,14 @@
           <article class="card">
             <h3>4.1 重心の運動方程式とケーニッヒの定理</h3>
             <p>
-              $N$ 個の質点（質量 $m_i$、位置 $\vec{r}_i$）からなる系で全質量 $M = \sum m_i$、重心位置 $\vec{R} = \frac{1}{M}\sum m_i\vec{r}_i$ と定義する。内力は作用・反作用の法則によりすべて打ち消し合うため、重心は<strong>全外力の合力を受ける単一の質点</strong>と同じ運動をする。
+              $N$ 個の質点（質量 $m_i$、位置 $\vec{r}_i$）の全質量を $M = \sum m_i$、重心を $\vec{R} = \frac{1}{M}\sum m_i\vec{r}_i$ とする。内力は作用・反作用で打ち消し合うので、重心は<strong>外力の合力を受ける1質点</strong>と同じ運動をする。
             </p>
             <div class="formula-box">
               <span class="formula-label">重心の運動方程式と全運動量保存</span>
               $$M\ddot{\vec{R}} = \frac{d\vec{P}}{dt} = \vec{F}_{\text{ext}} \qquad \bigl(\vec{F}_{\text{ext}} = \vec{0} \Rightarrow \vec{P} = \text{const.}\bigr)$$
             </div>
             <p>
-              重心からの相対位置・相対速度を $\vec{r}_i' = \vec{r}_i - \vec{R}$、$\vec{v}_i' = \vec{v}_i - \vec{V}_G$ とおくと、運動エネルギーと角運動量は交差項が消えて分離される（<strong>ケーニッヒの定理</strong>）。
+              重心に対する相対位置・速度を $\vec{r}_i' = \vec{r}_i - \vec{R}$、$\vec{v}_i' = \vec{v}_i - \vec{V}_G$ とおくと、運動エネルギーと角運動量は交差項が消えて分離する（<strong>ケーニッヒの定理</strong>）。
             </p>
             <div class="formula-box is-teal">
               <span class="formula-label">ケーニッヒの定理（エネルギー・角運動量の分離）</span>
@@ -715,7 +715,7 @@
           <article class="card">
             <h3>4.2 2体問題と換算質量・2次元衝突の幾何学</h3>
             <p>
-              互いに力 $\vec{F}_{12} = -\vec{F}_{21}$ を及ぼし合う2質点（地球と月、陽子と電子、衝突する2球）は、相対座標 $\vec{r} = \vec{r}_1 - \vec{r}_2$ を使うと等価な1体問題に還元できます。
+              力 $\vec{F}_{12} = -\vec{F}_{21}$ を及ぼし合う2質点（地球と月、陽子と電子、衝突する2球）は、相対座標 $\vec{r} = \vec{r}_1 - \vec{r}_2$ で等価な1体問題に還元できる。
             </p>
             <div class="formula-box is-warm">
               <span class="formula-label">換算質量（Reduced Mass）による1体化</span>
@@ -723,10 +723,10 @@
             </div>
             <h4>重心系（CM Frame）で見る衝突の美しさ</h4>
             <p>
-              実験室系では複雑に見える斜め衝突も、重心系に移れば全運動量が常に $\vec{P}' = \vec{0}$ です。2球は必ず<strong>正反対の方向から接近し、正反対の方向へ跳ね返る</strong>だけで、完全弾性衝突（$e=1$）では速さすら変わりません。
+              重心系では全運動量が常に $\vec{P}' = \vec{0}$。斜め衝突でも2球は<strong>正反対の向きから近づき、正反対の向きへ跳ね返る</strong>だけで、完全弾性衝突（$e=1$）なら速さも変わらない。
             </p>
             <div class="insight-box is-warm">
-              <strong>ビリヤードの $90^\circ$ 定理</strong>：静止球と同じ質量の球が非正面の完全弾性衝突（$e=1, m_1=m_2$）をすると、$\vec{v}_0 = \vec{v}_1 + \vec{v}_2$ かつ $v_0^2 = v_1^2 + v_2^2$ より $\vec{v}_1\cdot\vec{v}_2 = 0$、必ずちょうど $90^\circ$ に分かれます。下の実験室で検証してみましょう！
+              <strong>ビリヤードの $90^\circ$ 定理</strong>：等質量の静止球に非正面で完全弾性衝突（$e=1, m_1=m_2$）すると、$\vec{v}_0 = \vec{v}_1 + \vec{v}_2$ と $v_0^2 = v_1^2 + v_2^2$ から $\vec{v}_1\cdot\vec{v}_2 = 0$ となり、必ず $90^\circ$ に分かれる。
             </div>
           </article>
         </div>
@@ -737,7 +737,7 @@
             <div>
               <span class="lab-badge">INTERACTIVE LAB 04 · 2D COLLISIONS &amp; FRAMES</span>
               <h3 class="lab-title">2次元衝突ラボ（実験室系 vs 重心系 リアルタイム切替）</h3>
-              <p class="lab-desc">質量比・衝突係数・反発係数 $e$ を調整し、同じ衝突現象を「実験室系」と「重心系」の2つの視点で観察できます。</p>
+              <p class="lab-desc">質量比・衝突係数・反発係数 $e$ を変え、同じ衝突を実験室系と重心系で見比べる。</p>
             </div>
             <div class="preset-row">
               <button type="button" class="preset-btn is-active" data-coll-frame="lab">実験室系 (Lab)</button>
@@ -813,7 +813,7 @@
           </div>
           <h2 class="chapter-title">振動・減衰・強制共鳴・連成振動子</h2>
           <p class="chapter-intro">
-            高校の単振動に「抵抗による減衰」と「周期的外力」を加えると、建築の耐震設計・電気回路のLC共振・原子の吸収スペクトルまで共通する<strong>共鳴とQ値</strong>の理論になる。多自由度へ進むと、行列の固有値問題としての<strong>基準振動（ノーマルモード）</strong>が現れる。
+            単振動に減衰と周期的外力を加えると、耐震設計・LC回路・原子の吸収スペクトルに共通する<strong>共鳴とQ値</strong>の理論になる。多自由度では行列の固有値問題として<strong>基準振動（ノーマルモード）</strong>が現れる。
           </p>
         </div>
 
@@ -821,7 +821,7 @@
           <article class="card">
             <h3>5.1 減衰振動の3レジームと強制共鳴</h3>
             <p>
-              固有角振動数 $\omega_0 = \sqrt{k/m}$、減衰係数 $\gamma = b/(2m)$ の減衰振動子に周期外力 $F_0\cos(\omega t)$ が働く方程式は：
+              固有角振動数 $\omega_0 = \sqrt{k/m}$、減衰係数 $\gamma = b/(2m)$ の振動子に周期外力 $F_0\cos(\omega t)$ が働くとき：
             </p>
             <div class="formula-box">
               <span class="formula-label">減衰強制振動の基本方程式</span>
@@ -829,7 +829,7 @@
             </div>
             <ul>
               <li><strong>自由減衰（$F_0 = 0$）</strong>：$\gamma < \omega_0$（減衰振動）、$\gamma = \omega_0$（<strong>臨界減衰</strong>：振動せず最速収束）、$\gamma > \omega_0$（過減衰）。</li>
-              <li><strong>定常強制解</strong>：複素数 $z(t) = \tilde{A} e^{i\omega t}$ を代入すると、振幅と位相遅れが代数計算だけで一発で求まります。</li>
+              <li><strong>定常強制解</strong>：複素数 $z(t) = \tilde{A} e^{i\omega t}$ を代入すれば、振幅と位相遅れが代数計算だけで求まる。</li>
             </ul>
             <div class="formula-box is-warm">
               <span class="formula-label">共鳴振幅 $A(\omega)$・位相遅れ $\delta(\omega)$・Q値</span>
@@ -841,7 +841,7 @@
           <article class="card">
             <h3>5.2 連成振動子と基準振動（Normal Modes）</h3>
             <p>
-              2つの同じ質量 $m$ をばね $k$ で壁につなぎ、さらに2つの間を結合ばね $k_c$ で結ぶと、運動方程式は連立微分方程式になります。
+              質量 $m$ の2物体をばね $k$ で壁につなぎ、間を結合ばね $k_c$ で結ぶと、運動方程式は連立微分方程式になる。
             </p>
             <div class="formula-box is-teal">
               <span class="formula-label">行列形式と固有値問題</span>
@@ -849,10 +849,10 @@
               $$\omega_1 = \sqrt{\frac{k}{m}} \;\;(\text{同相: } x_1=x_2), \qquad \omega_2 = \sqrt{\frac{k + 2k_c}{m}} \;\;(\text{逆相: } x_1=-x_2)$$
             </div>
             <p>
-              基準座標 $q_+ = (x_1+x_2)/2$、$q_- = (x_1-x_2)/2$ を導入すると連立方程式は2つの独立した単振動に分離されます。片方の質点だけを弾くと2つのモードが重ね合わさり、振動エネルギーが $m_1$ と $m_2$ の間を行き来する<strong>うなり（Beat）</strong>が観測されます。
+              基準座標 $q_+ = (x_1+x_2)/2$、$q_- = (x_1-x_2)/2$ で、2つの独立な単振動に分かれる。片方だけ弾くと両モードが重なり、エネルギーが $m_1$ と $m_2$ の間を行き来する<strong>うなり（Beat）</strong>が起こる。
             </p>
             <div class="insight-box">
-              <strong>共鳴の物理的本質</strong>：$\omega = \omega_0$ のとき位相遅れはちょうど $\delta = \pi/2$。この瞬間、速度 $\dot{x}$ と外力 $F(t)$ の位相が一致するため、外力が1周期あたりに系へ注ぎ込む仕事が最大になる。
+              <strong>共鳴の物理的本質</strong>：$\omega = \omega_0$ で位相遅れは $\delta = \pi/2$。速度 $\dot{x}$ と外力 $F(t)$ の位相がそろい、外力が1周期にする仕事が最大になる。
             </div>
           </article>
         </div>
@@ -863,7 +863,7 @@
             <div>
               <span class="lab-badge">INTERACTIVE LAB 05 · RESONANCE &amp; NORMAL MODES</span>
               <h3 class="lab-title">強制共鳴スペクトル ＆ 2連成振動子ラボ</h3>
-              <p class="lab-desc">外力振動数 $\omega$ を $\omega_0$ に一致させると振幅が急増し位相遅れが $90^\circ$ を横切る瞬間を、曲線上の動作点と実機アニメーションで同時に観察できます。</p>
+              <p class="lab-desc">外力振動数 $\omega$ を $\omega_0$ に合わせたときの振幅の急増と位相遅れの $90^\circ$ 通過を、共鳴曲線上の動作点とアニメーションで同時に見る。</p>
             </div>
             <div class="preset-row">
               <button type="button" class="preset-btn is-active" data-osc-mode="forced">強制振動・共鳴曲線</button>
@@ -933,7 +933,7 @@
           </div>
           <h2 class="chapter-title">角運動量・中心力・ケプラー運動とラザフォード散乱</h2>
           <p class="chapter-intro">
-            ニュートン力学の最大の成果は、万有引力の法則 $F = -GMm/r^2$ からケプラーの3法則すべてを演繹したこと。大学力学では<strong>有効ポテンシャル法</strong>と<strong>ビネの公式</strong>を用いて、楕円・双曲線・近日点移動・原子核散乱までを統一的に解く。
+            ニュートン力学の最大の成果は、万有引力の法則 $F = -GMm/r^2$ からケプラーの3法則を導いたこと。<strong>有効ポテンシャル法</strong>と<strong>ビネの公式</strong>で、楕円・双曲線・近日点移動・原子核散乱まで統一的に解く。
           </p>
         </div>
 
@@ -941,14 +941,14 @@
           <article class="card">
             <h3>6.1 角運動量保存と有効ポテンシャル</h3>
             <p>
-              原点から質点への位置ベクトル $\vec{r}$ に対し、角運動量 $\vec{L} = \vec{r}\times\vec{p}$ の時間変化はトルク（力のモーメント）$\vec{\tau} = \vec{r}\times\vec{F}$ に等しくなります。
+              原点から質点への位置ベクトルを $\vec{r}$ とすると、角運動量 $\vec{L} = \vec{r}\times\vec{p}$ の時間変化はトルク（力のモーメント）$\vec{\tau} = \vec{r}\times\vec{F}$ に等しい。
             </p>
             <div class="formula-box">
               <span class="formula-label">角運動量保存と面積速度一定（ケプラー第2法則）</span>
               $$\frac{d\vec{L}}{dt} = \vec{r}\times\vec{F} = \vec{0} \;\Longrightarrow\; \vec{L} = \text{const.}, \qquad \frac{dA}{dt} = \frac{1}{2}r^2\dot{\theta} = \frac{L}{2m} = \text{const.}$$
             </div>
             <p>
-              $\vec{L}$ の向きが一定なので軌道は1つの平面内に拘束されます。さらに $\dot{\theta} = L/(mr^2)$ をエネルギー保存則に代入すると、3次元問題が1次元の動径問題へ帰着します。
+              $\vec{L}$ の向きが一定なので軌道は平面内に限られる。$\dot{\theta} = L/(mr^2)$ をエネルギー保存則に代入すれば、1次元の動径問題に帰着する。
             </p>
             <div class="formula-box is-warm">
               <span class="formula-label">有効ポテンシャル $U_{\text{eff}}(r)$ と遠心力障壁</span>
@@ -959,7 +959,7 @@
           <article class="card">
             <h3>6.2 ビネの公式・離心率・ベルトランの定理</h3>
             <p>
-              変数変換 $u(\theta) = 1/r(\theta)$ により時間を消去すると、軌道の形そのものを決める<strong>ビネの方程式</strong>が得られます。逆二乗則では右辺が定数になるため、単振動と同じように即座に解けます。
+              $u(\theta) = 1/r(\theta)$ で時間を消去すると、軌道の形を決める<strong>ビネの方程式</strong>になる。逆二乗則では右辺が定数となり、単振動と同様にすぐ解ける。
             </p>
             <div class="formula-box is-teal">
               <span class="formula-label">ビネの方程式と円錐曲線軌道（ケプラー第1・第3法則）</span>
@@ -968,8 +968,8 @@
             </div>
             <ul>
               <li>$e = 0$（$E = E_{\min}$）：円軌道 ／ $0 < e < 1$（$E < 0$）：楕円軌道 ／ $e = 1$（$E = 0$）：放物線 ／ $e > 1$（$E > 0$）：双曲線軌道。</li>
-              <li><strong>ベルトランの定理</strong>：すべての束縛軌道が閉じる中心力は $U \propto -1/r$ と $U \propto r^2$ だけ。べき指数が 2 からわずかにずれると<strong>近日点移動（歳差）</strong>が起こります。</li>
-              <li><strong>ラザフォード散乱</strong>：斥力 $F = +k/r^2$（$k=Z_1 Z_2 e^2/(4\pi\varepsilon_0)$）では常に双曲線散乱となり、$\tan(\theta/2) = \frac{k}{2Eb}$、$\frac{d\sigma}{d\Omega} = \left(\frac{k}{4E}\right)^2\frac{1}{\sin^4(\theta/2)}$ を与えます。</li>
+              <li><strong>ベルトランの定理</strong>：すべての束縛軌道が閉じる中心力は $U \propto -1/r$ と $U \propto r^2$ だけ。べき指数が 2 からわずかにずれると<strong>近日点移動（歳差）</strong>が起こる。</li>
+              <li><strong>ラザフォード散乱</strong>：斥力 $F = +k/r^2$（$k=Z_1 Z_2 e^2/(4\pi\varepsilon_0)$）では常に双曲線軌道で散乱され、$\tan(\theta/2) = \frac{k}{2Eb}$、$\frac{d\sigma}{d\Omega} = \left(\frac{k}{4E}\right)^2\frac{1}{\sin^4(\theta/2)}$ となる。</li>
             </ul>
           </article>
         </div>
@@ -980,7 +980,7 @@
             <div>
               <span class="lab-badge">INTERACTIVE LAB 06 · CENTRAL FORCE &amp; ORBITAL MECHANICS</span>
               <h3 class="lab-title">中心力・有効ポテンシャル・近日点移動＆散乱ラボ</h3>
-              <p class="lab-desc">等時間ごとに塗り分けられる扇形面積がすべて等しいこと（ケプラー第2法則）や、力のべき指数を $2$ からずらした瞬間に近日点が回転し始める現象（ベルトランの定理）を確認できる</p>
+              <p class="lab-desc">等時間ごとの扇形面積が等しいこと（ケプラー第2法則）と、べき指数を $2$ からずらすと近日点が回り始めること（ベルトランの定理）を確かめる。</p>
             </div>
             <div class="preset-row">
               <button type="button" class="preset-btn is-active" data-kep-preset="ellipse">ケプラー楕円</button>
@@ -1050,7 +1050,7 @@
           </div>
           <h2 class="chapter-title">非慣性系とみかけの力 — 遠心力・コリオリ力・フーコーの振り子</h2>
           <p class="chapter-intro">
-            私たちが暮らす地球は角速度 $\Omega_\oplus \approx 7.29\times 10^{-5}\text{ rad/s}$ で自転する巨大な非慣性系です。回転座標系での時間微分演算子を導くことで、台風の渦巻きからフーコー振り子まで、すべての見かけの力が1本の方程式から導かれます。
+            地球は角速度 $\Omega_\oplus \approx 7.29\times 10^{-5}\text{ rad/s}$ で自転する非慣性系。台風の渦やフーコー振り子を生む見かけの力を、回転座標系の時間微分演算子から1本の方程式で導く。
           </p>
         </div>
 
@@ -1058,14 +1058,14 @@
           <article class="card">
             <h3>7.1 回転座標系の時間微分演算子と4つの慣性力</h3>
             <p>
-              慣性系に対して角速度ベクトル $\vec{\omega}(t)$ で回転する座標系において、任意のベクトル $\vec{A}$ の時間微分は次式で結ばれます：
+              慣性系に対し角速度 $\vec{\omega}(t)$ で回転する座標系では、任意のベクトル $\vec{A}$ の時間微分が次式で結ばれる：
             </p>
             <div class="formula-box">
               <span class="formula-label">回転座標系の微分変換公式</span>
               $$\left(\frac{d\vec{A}}{dt}\right)_{\text{inert}} = \left(\frac{d\vec{A}}{dt}\right)_{\text{rot}} + \vec{\omega}\times\vec{A}$$
             </div>
             <p>
-              これを位置ベクトル $\vec{r}'$ に2回適用して加速度を求め、並進加速度 $\vec{a}_0$ も含めて整理すると、回転系での完全な運動方程式が得られます。
+              これを位置ベクトル $\vec{r}'$ に2回適用し、並進加速度 $\vec{a}_0$ も含めて整理すると、回転系の運動方程式が得られる。
             </p>
             <div class="formula-box is-warm">
               <span class="formula-label">非慣性系（回転系）の運動方程式</span>
@@ -1077,17 +1077,17 @@
             <h3>7.2 地球自転が引き起こす物理現象</h3>
             <ul>
               <li>
-                <strong>低気圧（台風）の渦</strong>：北半球では水平運動する空気に進行方向右向きのコリオリ力が働く。低気圧の中心へ吸い込まれる風が右へ逸れる結果、必ず<strong>反時計回りの渦</strong>が形成される（南半球では時計回り）。
+                <strong>低気圧（台風）の渦</strong>：北半球では動く空気に進行方向右向きのコリオリ力が働き、中心へ吹き込む風が右へ逸れて<strong>反時計回りの渦</strong>になる（南半球は時計回り）。
               </li>
               <li>
-                <strong>フーコーの振り子（Foucault Pendulum）</strong>：北緯 $\phi$ の地点での地球自転角速度の鉛直成分は $\Omega_z = \Omega_\oplus\sin\phi$。振り子の振動面は北半球で時計回りに回転し、1周の周期は $T = 24\text{ 時間} / \sin\phi$（北極で24時間、東京付近で約42時間、赤道では回転しない）。
+                <strong>フーコーの振り子（Foucault Pendulum）</strong>：北緯 $\phi$ での自転角速度の鉛直成分は $\Omega_z = \Omega_\oplus\sin\phi$。振動面は北半球で時計回りに回り、1周の周期は $T = 24\text{ 時間} / \sin\phi$（北極で24時間、東京付近で約42時間、赤道では回らない）。
               </li>
               <li>
-                <strong>自由落下の東向き偏倚</strong>：高さ $h$ から静かに落とした物体は、落下速度 $\vec{v}'$（鉛直下向き）に対するコリオリ力 $-2m\vec{\omega}\times\vec{v}'$ を受け、わずかに東へ $\Delta x = \frac{1}{3}\Omega_\oplus\cos\phi\sqrt{8h^3/g}$ だけ逸れて着地します。
+                <strong>自由落下の東向き偏倚</strong>：高さ $h$ から静かに落とした物体は、落下速度 $\vec{v}'$ によるコリオリ力 $-2m\vec{\omega}\times\vec{v}'$ で東へ $\Delta x = \frac{1}{3}\Omega_\oplus\cos\phi\sqrt{8h^3/g}$ だけ逸れて着地する。
               </li>
             </ul>
             <div class="insight-box">
-              <strong>慣性系と回転系の統一視点</strong>：下の実験室で左右を見比べる。慣性系では物体に力は働かず<strong>一直線に等速運動</strong>しているだけだが、回転する円盤上の観測者から見ると、横向きの力（コリオリ力）が押しているかのように曲線を描く。
+              <strong>慣性系と回転系の統一視点</strong>：慣性系では力を受けず<strong>一直線に等速運動</strong>する物体も、回転円盤上の観測者には横向きのコリオリ力に押されて曲がるように見える。
             </div>
           </article>
         </div>
@@ -1098,7 +1098,7 @@
             <div>
               <span class="lab-badge">INTERACTIVE LAB 07 · CORIOLIS &amp; FOUCAULT PENDULUM</span>
               <h3 class="lab-title">慣性系 vs 回転系 同期2画面ラボ ＆ フーコーの振り子</h3>
-              <p class="lab-desc">同じ物理現象を「静止観測者（左）」と「回転座標系（右）」で同時描画。モード切替で緯度 $\phi$ に応じたフーコー振り子の歳差も実験できます。</p>
+              <p class="lab-desc">同じ運動を静止観測者（左）と回転座標系（右）で同時に描く。モード切替で緯度 $\phi$ ごとのフーコー振り子の歳差も見られる。</p>
             </div>
             <div class="preset-row">
               <button type="button" class="preset-btn is-active" data-cor-mode="disk">回転円盤（慣性系 vs 回転系）</button>
@@ -1161,7 +1161,7 @@
           </div>
           <h2 class="chapter-title">剛体の力学 — 慣性モーメント・慣性テンソル・オイラー方程式</h2>
           <p class="chapter-intro">
-            大学力学のハイライトである剛体力学は、任意の2点間距離が不変な6自由度系（並進3＋回転3）を扱います。固定軸まわりの慣性モーメントから、3次元空間での<strong>慣性テンソル $\mathbf{I}$</strong>、<strong>オイラーの運動方程式</strong>、そして無重力空間で衝撃的な180°反転を起こす<strong>ジャニベコフ効果（中間軸の定理）</strong>までを完全に攻略しましょう。
+            剛体は任意の2点間距離が変わらない6自由度系（並進3＋回転3）。固定軸まわりの慣性モーメントから、<strong>慣性テンソル $\mathbf{I}$</strong>・<strong>オイラーの運動方程式</strong>・<strong>ジャニベコフ効果（中間軸の定理）</strong>まで扱う。
           </p>
         </div>
 
@@ -1169,7 +1169,7 @@
           <article class="card">
             <h3>8.1 固定軸回転・慣性モーメントと2大定理</h3>
             <p>
-              固定軸まわりの回転では、回転のしにくさ（並進での質量に相当）が<strong>慣性モーメント $I = \int r_\perp^2\,dm$</strong> で決まります。
+              固定軸まわりの回転のしにくさ（並進の質量に相当）は<strong>慣性モーメント $I = \int r_\perp^2\,dm$</strong> で決まる。
             </p>
             <div class="formula-box">
               <span class="formula-label">回転の運動方程式・回転エネルギー・無滑り転がり</span>
@@ -1180,14 +1180,14 @@
               <li><strong>垂直軸の定理（平面板）</strong>：$I_z = I_x + I_y$（面内直交2軸の和が法線軸に等しい）。</li>
             </ul>
             <p>
-              同じ質量 $M$・半径 $R$ でも、質量が中心近くに集まる中実球（$c=2/5$）は円環（$c=1$）より回転エネルギーに取られる割合が少ないため、斜面を転がすと必ず最速でゴールします。
+              同じ質量 $M$・半径 $R$ でも、質量が中心に集まる中実球（$c=2/5$）は円環（$c=1$）より回転エネルギーに回る割合が小さく、斜面を最も速く転がる。
             </p>
           </article>
 
           <article class="card">
             <h3>8.2 3次元剛体：慣性テンソルとオイラー方程式</h3>
             <p>
-              3次元で自由に回転する剛体では、角運動量 $\vec{L}$ と角速度 $\vec{\omega}$ は一般に<strong>平行ではなく</strong>、$3\times 3$ の実対称行列である<strong>慣性テンソル $\mathbf{I}$</strong> で結ばれます。
+              3次元の自由回転では、角運動量 $\vec{L}$ と角速度 $\vec{\omega}$ は一般に<strong>平行でなく</strong>、$3\times 3$ 実対称行列の<strong>慣性テンソル $\mathbf{I}$</strong> で結ばれる。
             </p>
             <div class="formula-box is-warm">
               <span class="formula-label">慣性テンソルと主慣性軸でのオイラー方程式</span>
@@ -1195,10 +1195,10 @@
               $$\begin{cases} I_1\dot{\omega}_1 + (I_3 - I_2)\omega_2\omega_3 = \tau_1 \\ I_2\dot{\omega}_2 + (I_1 - I_3)\omega_3\omega_1 = \tau_2 \\ I_3\dot{\omega}_3 + (I_2 - I_1)\omega_1\omega_2 = \tau_3 \end{cases}$$
             </div>
             <p>
-              $\mathbf{I}$ は実対称行列なので必ず直交対角化でき、固有軸を<strong>主慣性軸</strong>、固有値を<strong>主慣性モーメント $(I_1, I_2, I_3)$</strong>と呼びます。
+              $\mathbf{I}$ は実対称なので必ず直交対角化でき、固有軸を<strong>主慣性軸</strong>、固有値を<strong>主慣性モーメント $(I_1, I_2, I_3)$</strong>と呼ぶ。
             </p>
             <div class="insight-box is-warm">
-              <strong>中間軸の定理（ジャニベコフ効果 / テニスラケット定理）</strong>：$I_1 < I_2 < I_3$ の自由剛体（$\vec{\tau}=\vec{0}$）は、最小軸 $I_1$ と最大軸 $I_3$ まわりでは安定に回転しますが、<strong>中間軸 $I_2$ まわりの回転だけは指数関数的に不安定</strong>になり、角運動量 $\vec{L}$ と回転エネルギー $T$ を厳密に保存したまま周期的に180°フリップを繰り返します！
+              <strong>中間軸の定理（ジャニベコフ効果 / テニスラケット定理）</strong>：$I_1 < I_2 < I_3$ の自由剛体（$\vec{\tau}=\vec{0}$）は、最小軸 $I_1$・最大軸 $I_3$ まわりでは安定だが、<strong>中間軸 $I_2$ まわりだけは指数関数的に不安定</strong>で、角運動量 $\vec{L}$ と回転エネルギー $T$ を保存したまま周期的に180°反転を繰り返す。
             </div>
           </article>
         </div>
@@ -1206,7 +1206,7 @@
         <!-- Moment of Inertia Table -->
         <div class="card" style="margin-bottom:26px;">
           <h3>代表的な剛体の慣性モーメント一覧（大学定期試験・院試必携）</h3>
-          <p style="margin-bottom:14px;">質量 $M$、無次元係数 $c = I/(MR^2)$ が小さいほど斜面転がり加速度 $a = \frac{g\sin\theta}{1+c}$ が大きくなります。</p>
+          <p style="margin-bottom:14px;">$M$ は質量。無次元係数 $c = I/(MR^2)$ が小さいほど、斜面を転がる加速度 $a = \frac{g\sin\theta}{1+c}$ は大きい。</p>
           <div class="data-table-wrap">
             <table class="data-table">
               <thead>
@@ -1229,7 +1229,7 @@
             <div>
               <span class="lab-badge">INTERACTIVE LAB 08 · RIGID BODY &amp; 3D EULER EQUATIONS</span>
               <h3 class="lab-title">剛体力学デュアルラボ（斜面転がり競争 ＆ 3Dジャニベコフ効果）</h3>
-              <p class="lab-desc">タブ切替で「5種剛体の斜面転がり競争」と、クォータニオンRK4で厳密計算する「3D自由剛体オイラー方程式（中間軸の不安定反転）」を体験できます。</p>
+              <p class="lab-desc">「5種の剛体の斜面転がり競争」と、クォータニオンRK4で解く「3D自由剛体のオイラー方程式（中間軸の不安定反転）」をタブで切り替える。</p>
             </div>
             <div class="preset-row">
               <button type="button" class="preset-btn is-active" data-rigid-mode="rolling">斜面転がり競争</button>
@@ -1260,7 +1260,7 @@
                   <button type="button" class="btn btn-primary btn-sm" id="rigid-race-btn">同時スタート ▶</button>
                 </div>
                 <p style="font-size:0.82rem;color:var(--text-muted);margin:0;">
-                  各ラベル下の棒グラフは「青：並進運動エネルギー比 $1/(1+c)$」「橙：回転運動エネルギー比 $c/(1+c)$」を示します。
+                  各ラベル下の棒グラフ：青＝並進運動エネルギー比 $1/(1+c)$、橙＝回転運動エネルギー比 $c/(1+c)$。
                 </p>
               </div>
 
@@ -1278,7 +1278,7 @@
                   <button type="button" class="btn btn-primary btn-sm" id="rigid-euler-reset">初期スピン再投入 ▶</button>
                 </div>
                 <p style="font-size:0.82rem;color:var(--text-muted);margin:0;">
-                  中間軸 $I_2$（赤い先端の柄）を回すと、エネルギー $T$ と角運動量 $|\vec{L}|$ を一定に保ったまま劇的に180°反転を繰り返します！
+                  中間軸 $I_2$（赤い先端の柄）まわりに回すと、エネルギー $T$ と角運動量 $|\vec{L}|$ 一定のまま180°反転を繰り返す。
                 </p>
               </div>
 
@@ -1314,7 +1314,7 @@
           </div>
           <h2 class="chapter-title">連続体・流体力学入門 ＆ 解析力学・現代物理への架け橋</h2>
           <p class="chapter-intro">
-            剛体のように形が変わらない理想化を外すと、無限の自由度をもつ<strong>弾性体（弦・固体）</strong>と<strong>流体（水・空気）</strong>の力学へ広がる。ニュートン力学を上位原理から再構築するのが<strong>解析力学</strong>、適用限界の先にあるのが<strong>相対性理論</strong>と<strong>量子力学</strong>。
+            剛体の理想化を外すと、無限自由度の<strong>弾性体（弦・固体）</strong>と<strong>流体（水・空気）</strong>の力学へ広がる。ニュートン力学を上位原理から再構築するのが<strong>解析力学</strong>、適用限界の先にあるのが<strong>相対性理論</strong>と<strong>量子力学</strong>。
           </p>
         </div>
 
@@ -1322,34 +1322,34 @@
           <article class="card">
             <h3>9.1 弾性体と弦の波動方程式</h3>
             <p>
-              張力 $T$・線密度 $\rho$ の弦を微小要素 $\Delta x$ に分割して $F=ma$ を適用すると、空間2階微分と時間2階微分を結ぶ<strong>波動方程式</strong>が生まれます。
+              張力 $T$・線密度 $\rho$ の弦の微小要素 $\Delta x$ に $F=ma$ を適用すると、空間と時間の2階微分を結ぶ<strong>波動方程式</strong>が得られる。
             </p>
             <div class="formula-box">
               $$\frac{\partial^2 u}{\partial t^2} = c^2 \frac{\partial^2 u}{\partial x^2}, \qquad c = \sqrt{\frac{T}{\rho}}$$
             </div>
             <p>
-              3次元固体では応力テンソル $\sigma_{ij}$ とひずみテンソル $\varepsilon_{ij}$ がヤング率 $E$・ポアソン比 $\nu$ を通じて結びつき、縦波（P波）と横波（S波）が伝播します。
+              3次元固体では応力テンソル $\sigma_{ij}$ とひずみテンソル $\varepsilon_{ij}$ がヤング率 $E$・ポアソン比 $\nu$ で結びつき、縦波（P波）と横波（S波）が伝わる。
             </p>
           </article>
 
           <article class="card">
             <h3>9.2 流体力学：ベルヌーイとナビエ＝ストークス</h3>
             <p>
-              流体粒子に追従する物質微分 $\frac{D\vec{v}}{Dt} = \frac{\partial\vec{v}}{\partial t} + (\vec{v}\cdot\nabla)\vec{v}$ を使って $F=ma$ を書くと、流体力学の支配方程式になります。
+              流体粒子に沿った物質微分 $\frac{D\vec{v}}{Dt} = \frac{\partial\vec{v}}{\partial t} + (\vec{v}\cdot\nabla)\vec{v}$ で $F=ma$ を書くと、流体力学の支配方程式になる。
             </p>
             <div class="formula-box is-teal">
               $$\rho\left(\frac{\partial\vec{v}}{\partial t} + (\vec{v}\cdot\nabla)\vec{v}\right) = -\nabla p + \mu\nabla^2\vec{v} + \rho\vec{g}$$
               $$p + \frac{1}{2}\rho v^2 + \rho g z = \text{const.}\;\;(\text{非粘性・定常})$$
             </div>
             <p>
-              慣性力と粘性力の比である無次元数<strong>レイノルズ数 $\text{Re} = \rho U L / \mu$</strong> が小さいと層流、大きいと乱流へと遷移します。
+              慣性力と粘性力の比である無次元数<strong>レイノルズ数 $\text{Re} = \rho U L / \mu$</strong> が小さいと層流、大きいと乱流。
             </p>
           </article>
 
           <article class="card">
             <h3>9.3 ニュートン力学の限界と次のステップ</h3>
             <p>
-              古典力学は日常スケールから惑星探査まで驚異的精度を誇りますが、極限領域ではより深い理論へ引き継がれます。
+              日常から惑星探査まで通用する古典力学も、極限領域ではより深い理論に引き継がれる。
             </p>
             <ul>
               <li><strong>束縛系・対称性の体系化</strong>：ラグランジアン $L=T-U$ と最小作用の原理 $\delta S=0$（<strong>解析力学</strong>）</li>
@@ -1364,7 +1364,7 @@
           <a class="bridge-card" href="https://analytical-mechanics.hisator-notebook.com/" target="_blank" rel="noopener noreferrer">
             <span class="bridge-card-tag">NEXT STEP 01 · 姉妹サイト</span>
             <strong>解析力学アトラス ↗</strong>
-            <p>最小作用の原理・オイラー＝ラグランジュ方程式・ネーターの定理・ハミルトン力学と位相空間へ進む。</p>
+            <p>最小作用の原理・オイラー＝ラグランジュ方程式・ネーターの定理・ハミルトン力学と位相空間へ。</p>
           </a>
           <a class="bridge-card" href="https://quantum-mechanics.hisator-notebook.com/" target="_blank" rel="noopener noreferrer">
             <span class="bridge-card-tag">NEXT STEP 02 · 姉妹サイト</span>
@@ -1374,7 +1374,7 @@
           <a class="bridge-card" href="https://linear-algebra.hisator-notebook.com/" target="_blank" rel="noopener noreferrer">
             <span class="bridge-card-tag">MATH FOUNDATION · 姉妹サイト</span>
             <strong>線形代数アトラス ↗</strong>
-            <p>連成振動の固有値問題や慣性テンソルの対角化（スペクトル定理）を支える線形代数を完全理解する。</p>
+            <p>連成振動の固有値問題や慣性テンソルの対角化（スペクトル定理）を支える線形代数を学ぶ。</p>
           </a>
         </div>
       </div>
@@ -1392,7 +1392,7 @@
           </div>
           <h2 class="chapter-title">力学マスター演習クイズ（24問）＆ 用語・公式辞典（40語）</h2>
           <p class="chapter-intro">
-            学んだ概念と導出を4択クイズでチェック。カテゴリ別の重点演習と、間違えた問題だけを解き直す弱点復習モードがある
+            学んだ概念と導出を4択クイズで確認。カテゴリ別演習と、間違えた問題だけを解き直す弱点復習モードつき。
           </p>
         </div>
 
@@ -1404,7 +1404,7 @@
           </div>
           <div class="quiz-top-meta">
             <span id="quiz-counter-label">読み込み中...</span>
-            <span>すべての問題に詳しい数式解説つき</span>
+            <span>全問に数式解説つき</span>
           </div>
           <div id="quiz-stage"></div>
         </div>
@@ -1489,7 +1489,7 @@
             </span>
           </a>
           <p class="footer-brand-desc">
-            高校物理の基礎から大学理工系の力学（極座標・微分方程式・保存力・質点系・振動共鳴・中心力・非慣性系・剛体慣性テンソルとオイラー方程式・連続体入門）までを、9つのRK4シミュレーションと数式で学べる無料Web教材
+            高校物理から大学の古典力学までを、9つのRK4シミュレーションと数式で学ぶ無料Web教材
           </p>
         </div>
 
