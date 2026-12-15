@@ -587,11 +587,315 @@ window.MECH_DATA = (function () {
     { id: "glossary", label: "力学用語・公式辞典（40語）", kind: "辞典", desc: "大学力学の重要概念と公式をリアルタイム全文検索" }
   ];
 
+  const VIDEO_LESSONS = [
+    {
+      num: "01",
+      slug: "01-newtons-cannon",
+      chapterId: "hero",
+      chapterLabel: "イントロ",
+      title: "ニュートンの大砲：放物落下から宇宙軌道へ",
+      formula: "$v_1 = \\sqrt{GM/R},\\; v_2 = \\sqrt{2}\\,v_1$",
+      desc: "初速を上げるだけで高校の放物落下から円軌道・楕円軌道・第二宇宙速度脱出へ連続遷移する様子をRK4で可視化。",
+      duration: "0:15"
+    },
+    {
+      num: "02",
+      slug: "02-calculus-kinematics",
+      chapterId: "kinematics",
+      chapterLabel: "第1章 運動学",
+      title: "位置・速度・加速度の微積分関係",
+      formula: "$v = \\dot{x},\\; a = \\ddot{x},\\; \\Delta x = \\int v\\,dt$",
+      desc: "位置グラフの接線の傾き＝速度、速度グラフの符号付き面積＝変位となる微積分の対応を3段同期グラフで解説。",
+      duration: "0:15"
+    },
+    {
+      num: "03",
+      slug: "03-frenet-serret",
+      chapterId: "kinematics",
+      chapterLabel: "第1章 運動学",
+      title: "フレネ＝セレ枠：接線加速度と法線（向心）加速度",
+      formula: "$\\vec{a} = \\dot{v}\\hat{t} + \\frac{v^2}{\\rho}\\hat{n}$",
+      desc: "曲線軌道に沿う接触円（曲率半径 $\\rho$）の変化と、加速度の接線・法線直交分解をリアルタイム表示。",
+      duration: "0:15"
+    },
+    {
+      num: "04",
+      slug: "04-polar-coordinates",
+      chapterId: "kinematics",
+      chapterLabel: "第1章 運動学",
+      title: "平面極座標の基底回転と加速度の4項",
+      formula: "$\\vec{a} = (\\ddot{r}-r\\dot{\\theta}^2)\\hat{e}_r + (r\\ddot{\\theta}+2\\dot{r}\\dot{\\theta})\\hat{e}_\\theta$",
+      desc: "質点とともに回転する基底 $(\\hat{e}_r, \\hat{e}_\\theta)$ の時間微分から、向心項とコリオリ項が生まれる仕組みを分解。",
+      duration: "0:15"
+    },
+    {
+      num: "05",
+      slug: "05-newtons-three-laws",
+      chapterId: "newton",
+      chapterLabel: "第2章 運動法則",
+      title: "ニュートンの運動三法則：慣性・F=ma・作用反作用",
+      formula: "$\\vec{F} = \\frac{d\\vec{p}}{dt},\\; \\vec{F}_{12} = -\\vec{F}_{21}$",
+      desc: "等速直線運動（慣性）・質量差による加速度の違い・ばね反発による運動量保存を3パネル同時比較。",
+      duration: "0:15"
+    },
+    {
+      num: "06",
+      slug: "06-air-resistance-fall",
+      chapterId: "newton",
+      chapterLabel: "第2章 運動法則",
+      title: "空気抵抗のある落下と終端速度",
+      formula: "$m\\dot{v} = mg - bv \\;/\\; mg - cv^2$",
+      desc: "真空・線形抵抗・二次抵抗の3物体を同時落下させ、時定数 $\\tau$ と終端速度 $v_\\infty$ への漸近を比較。",
+      duration: "0:15"
+    },
+    {
+      num: "07",
+      slug: "07-projectile-drag",
+      chapterId: "newton",
+      chapterLabel: "第2章 運動法則",
+      title: "空気抵抗つき斜方投射と最適発射角（45°未満）",
+      formula: "$\\ddot{\\vec{r}} = \\vec{g} - k_1\\vec{v} - k_2|\\vec{v}|\\vec{v}$",
+      desc: "空気抵抗下では弾道が非対称になり、最大到達距離を与える最適角が $45^\\circ$ より低くなる理由を検証。",
+      duration: "0:15"
+    },
+    {
+      num: "08",
+      slug: "08-rocket-equation",
+      chapterId: "newton",
+      chapterLabel: "第2章 運動法則",
+      title: "ツィオルコフスキーのロケット方程式",
+      formula: "$\\Delta v = u_{\\text{ex}}\\ln(m_0/m)$",
+      desc: "燃料噴射による質量減少と対数的な増速曲線を描画し、$m = m_0/e$ で $\\Delta v = u_{\\text{ex}}$ となる壁を解説。",
+      duration: "0:15"
+    },
+    {
+      num: "09",
+      slug: "09-friction-incline",
+      chapterId: "newton",
+      chapterLabel: "第2章 運動法則",
+      title: "静止摩擦の臨界角と動摩擦・エネルギー散逸",
+      formula: "$f_s \\le \\mu_s N \\;(\\tan\\theta_c=\\mu_s),\\; f_k = \\mu_k N$",
+      desc: "斜面角 $\\theta$ を上げていくと臨界角で静止摩擦から動摩擦へ急落し、熱エネルギー散逸が始まる瞬間を追跡。",
+      duration: "0:15"
+    },
+    {
+      num: "10",
+      slug: "10-lorentz-cyclotron",
+      chapterId: "newton",
+      chapterLabel: "第2章 運動法則",
+      title: "ローレンツ力とサイクロトロン運動（仕事をしない力）",
+      formula: "$m\\dot{\\vec{v}} = q\\vec{v}\\times\\vec{B},\\; \\omega_c = |q|B/m$",
+      desc: "常に速度と直交するため仕事をせず、速さが異なっても1周の周期が完全一致するサイクロトロン運動を可視化。",
+      duration: "0:15"
+    },
+    {
+      num: "11",
+      slug: "11-conservative-force",
+      chapterId: "energy",
+      chapterLabel: "第3章 エネルギー",
+      title: "保存力の経路独立性と周回積分ゼロ",
+      formula: "$\\vec{F}=-\\nabla U \\Leftrightarrow \\oint \\vec{F}\\cdot d\\vec{r}=0$",
+      desc: "異なる2経路での仕事の一致と閉ループ帰還時の合計ゼロを、非保存力（動摩擦）と対比して直感的に理解。",
+      duration: "0:15"
+    },
+    {
+      num: "12",
+      slug: "12-potential-phase-space",
+      chapterId: "energy",
+      chapterLabel: "第3章 エネルギー",
+      title: "ポテンシャル井戸と位相空間 (x, p) のトポロジー",
+      formula: "$U(x)=x^4-2x^2,\\; E=\\frac{1}{2}p^2+U(x)$",
+      desc: "二重井戸ポテンシャルでの局在振動からセパラトリクス ($E=0$) を越えた大域振動への軌道変化を同期描画。",
+      duration: "0:15"
+    },
+    {
+      num: "13",
+      slug: "13-pendulum-nonlinear",
+      chapterId: "energy",
+      chapterLabel: "第3章 エネルギー",
+      title: "大振幅振り子と位相空間の往復・回転遷移",
+      formula: "$\\ddot{\\theta} = -(g/l)\\sin\\theta,\\; E_{\\text{sep}} = 2mgl$",
+      desc: "非線形単振り子の往復振動（閉じた目玉軌道）と最高点越えの連続回転（開曲線）を位相ポートレートで対比。",
+      duration: "0:15"
+    },
+    {
+      num: "14",
+      slug: "14-center-of-mass-two-body",
+      chapterId: "momentum",
+      chapterLabel: "第4章 質点系・衝突",
+      title: "2体問題の分離：重心運動と換算質量",
+      formula: "$M\\ddot{\\vec{R}}=\\vec{0},\\; \\mu\\ddot{\\vec{r}}=\\vec{F}_{12}$",
+      desc: "複雑に絡み合う2天体の軌道が「等速直進する重心」と「換算質量 $\\mu$ の単純な相対楕円」に分離する美しさを可視化。",
+      duration: "0:15"
+    },
+    {
+      num: "15",
+      slug: "15-2d-collision-frames",
+      chapterId: "momentum",
+      chapterLabel: "第4章 質点系・衝突",
+      title: "2次元弾性衝突：実験室系 vs 重心系 ＆ 90°定理",
+      formula: "$\\vec{v}_0=\\vec{v}_1+\\vec{v}_2 \\Rightarrow \\vec{v}_1\\cdot\\vec{v}_2=0$",
+      desc: "等質量の2次元弾性衝突で実験室系が必ず $90^\\circ$ 直交する現象と、重心系の完全対称な跳ね返りを同時表示。",
+      duration: "0:15"
+    },
+    {
+      num: "16",
+      slug: "16-damped-oscillation",
+      chapterId: "oscillation",
+      chapterLabel: "第5章 振動・共鳴",
+      title: "減衰振動の3レジーム比較（減衰・臨界・過減衰）",
+      formula: "$\\ddot{x} + 2\\gamma\\dot{x} + \\omega_0^2 x = 0$",
+      desc: "3つのばね振り子を同時解放し、臨界減衰 ($\\gamma = \\omega_0$) がオーバーシュートせず最速収束する様子を実証。",
+      duration: "0:15"
+    },
+    {
+      num: "17",
+      slug: "17-forced-resonance",
+      chapterId: "oscillation",
+      chapterLabel: "第5章 振動・共鳴",
+      title: "強制共鳴と位相遅れ 90° の本質",
+      formula: "$A(\\omega)=\\frac{F_0/m}{\\sqrt{(\\omega_0^2-\\omega^2)^2+(2\\gamma\\omega)^2}}$",
+      desc: "外力振動数 $\\omega$ を掃引し、共鳴点 $\\omega=\\omega_0$ で位相遅れが $90^\\circ$ を横切り速度と外力が同位相になる瞬間を捉える。",
+      duration: "0:15"
+    },
+    {
+      num: "18",
+      slug: "18-coupled-normal-modes",
+      chapterId: "oscillation",
+      chapterLabel: "第5章 振動・共鳴",
+      title: "2連成振動子：基準振動とエネルギー交換（うなり）",
+      formula: "$\\omega_1=\\sqrt{k/m},\\; \\omega_2=\\sqrt{(k+2k_c)/m}$",
+      desc: "同相・逆相の2基準モードに加え、片側励起でエネルギーが $m_1 \\leftrightarrow m_2$ を行き来するうなりを可視化。",
+      duration: "0:15"
+    },
+    {
+      num: "19",
+      slug: "19-kepler-equal-areas",
+      chapterId: "central-force",
+      chapterLabel: "第6章 中心力・軌道",
+      title: "ケプラー第2法則（面積速度一定）と有効ポテンシャル",
+      formula: "$\\frac{dA}{dt}=\\frac{L}{2m}=\\text{const.},\\; U_{\\text{eff}}=-\\frac{GMm}{r}+\\frac{L^2}{2mr^2}$",
+      desc: "等時間ごとに掃く扇形面積の同一性と、有効ポテンシャルの谷の中で往復する動径運動を連動アニメーション化。",
+      duration: "0:15"
+    },
+    {
+      num: "20",
+      slug: "20-perihelion-precession",
+      chapterId: "central-force",
+      chapterLabel: "第6章 中心力・軌道",
+      title: "ベルトランの定理と近日点移動（歳差軌道）",
+      formula: "$F\\propto -r^{-2}$ (閉軌道) vs $F\\propto -r^{-2.16}$ (歳差)",
+      desc: "逆二乗則の閉じたケプラー楕円と、べき指数がわずかにずれた瞬間に近日点が回転し始めるロゼット軌道を並列比較。",
+      duration: "0:15"
+    },
+    {
+      num: "21",
+      slug: "21-rutherford-scattering",
+      chapterId: "central-force",
+      chapterLabel: "第6章 中心力・軌道",
+      title: "ラザフォード斥力散乱：衝突係数と双曲線軌道",
+      formula: "$\\tan(\\theta/2)=\\frac{k}{2Eb},\\; \\frac{d\\sigma}{d\\Omega}\\propto \\sin^{-4}(\\theta/2)$",
+      desc: "複数の衝突係数 $b$ で原子核へ入射した粒子群の双曲線散乱と、小 $b$ での大角度後方散乱をシミュレーション。",
+      duration: "0:15"
+    },
+    {
+      num: "22",
+      slug: "22-coriolis-rotating-disk",
+      chapterId: "noninertial",
+      chapterLabel: "第7章 非慣性系",
+      title: "コリオリ力：慣性系の直線運動 vs 回転系の曲線軌道",
+      formula: "$\\vec{F}_{\\text{Cor}} = -2m(\\vec{\\omega}\\times\\vec{v}')$",
+      desc: "慣性系では一直線に等速運動する球が、回転円盤上の観測者からは右へ曲がる軌道に見える仕組みを2画面同期描画。",
+      duration: "0:15"
+    },
+    {
+      num: "23",
+      slug: "23-foucault-pendulum",
+      chapterId: "noninertial",
+      chapterLabel: "第7章 非慣性系",
+      title: "フーコーの振り子と緯度別歳差（北極・東京・赤道）",
+      formula: "$\\Omega_z = \\Omega_\\oplus\\sin\\phi,\\; T = 24\\text{h}/\\sin\\phi$",
+      desc: "北極 ($90^\\circ$)・東京 ($35.7^\\circ$)・赤道 ($0^\\circ$) の3地点で振り子振動面の回転速度が $\\sin\\phi$ に比例する様子を比較。",
+      duration: "0:15"
+    },
+    {
+      num: "24",
+      slug: "24-rolling-race",
+      chapterId: "rigid-body",
+      chapterLabel: "第8章 剛体力学",
+      title: "剛体の斜面転がり競争と慣性モーメント係数 c",
+      formula: "$a = \\frac{g\\sin\\theta}{1+c},\\; c = I/(MR^2)$",
+      desc: "中実球・円柱・中空球殻・細い円環を斜面同時スタートさせ、並進と回転へのエネルギー配分比が勝敗を決める理由を図解。",
+      duration: "0:15"
+    },
+    {
+      num: "25",
+      slug: "25-dzhanibekov-effect",
+      chapterId: "rigid-body",
+      chapterLabel: "第8章 剛体力学",
+      title: "3Dジャニベコフ効果（中間軸の定理・オイラー方程式）",
+      formula: "$I_1 < I_2 < I_3 \\Rightarrow I_2\\text{ 軸は不安定反転}$",
+      desc: "クォータニオンRK4で解いた3D自由剛体が、角運動量 $\\vec{L}$ とエネルギー $T$ を保ったまま180°反転を繰り返す様子を再現。",
+      duration: "0:15"
+    },
+    {
+      num: "26",
+      slug: "26-parallel-axis-torque",
+      chapterId: "rigid-body",
+      chapterLabel: "第8章 剛体力学",
+      title: "平行軸の定理と回転の運動方程式",
+      formula: "$I = I_G + Md^2,\\; I\\dot{\\omega} = \\tau$",
+      desc: "同じ棒に同じトルクをかけても、重心軸 ($\\frac{1}{12}ML^2$) と端点軸 ($\\frac{1}{3}ML^2$) では角加速度が4倍違うことを対比。",
+      duration: "0:15"
+    },
+    {
+      num: "27",
+      slug: "27-wave-equation-string",
+      chapterId: "bridge",
+      chapterLabel: "第9章 連続体・発展",
+      title: "弦の波動方程式：進行波の重ね合わせと定常波",
+      formula: "$\\frac{\\partial^2 u}{\\partial t^2} = c^2\\frac{\\partial^2 u}{\\partial x^2},\\; c=\\sqrt{T/\\rho}$",
+      desc: "左右へ進む2つの進行波の合成から基本振動・2倍音・3倍音の定常波（節と腹）が立ち上がる様子を可視化。",
+      duration: "0:15"
+    },
+    {
+      num: "28",
+      slug: "28-bernoulli-venturi",
+      chapterId: "bridge",
+      chapterLabel: "第9章 連続体・発展",
+      title: "ベルヌーイの定理とベンチュリ管（流速と圧力）",
+      formula: "$p + \\frac{1}{2}\\rho v^2 = \\text{const.},\\; A_1 v_1 = A_2 v_2$",
+      desc: "管の絞り部で流線が密になって流体粒子が加速するにつれ、液柱の高さ（静圧 $p$）が大きく下がる現象を描画。",
+      duration: "0:15"
+    },
+    {
+      num: "29",
+      slug: "29-reynolds-laminar-turbulent",
+      chapterId: "bridge",
+      chapterLabel: "第9章 連続体・発展",
+      title: "レイノルズ数と層流・カルマン渦列の遷移",
+      formula: "$\\text{Re} = \\rho U L / \\mu$",
+      desc: "低レイノルズ数の滑らかな対称層流と、高レイノルズ数で円柱背後に交互の渦が連なるカルマン渦列を上下同時比較。",
+      duration: "0:15"
+    },
+    {
+      num: "30",
+      slug: "30-least-action-bridge",
+      chapterId: "bridge",
+      chapterLabel: "第9章 連続体・発展",
+      title: "最小作用の原理 δS = 0：解析力学への架け橋",
+      formula: "$S[q]=\\int(T-U)\\,dt,\\; \\delta S = 0$",
+      desc: "始点と終点を固定した試行経路を変形させると、作用積分 $S$ が真のニュートン放物軌道で厳密に極小になる瞬間を可視化。",
+      duration: "0:15"
+    }
+  ];
+
   return {
     NEWTON_MODELS,
     INERTIA_TABLE,
     QUIZ_QUESTIONS,
     GLOSSARY_ITEMS,
-    SEARCH_SECTIONS
+    SEARCH_SECTIONS,
+    VIDEO_LESSONS
   };
 })();
